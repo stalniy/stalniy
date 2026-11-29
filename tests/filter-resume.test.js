@@ -123,7 +123,7 @@ test('numeric project limit applies after keyword matching', () => {
 });
 
 test('exclusion removes tagged projects before the project limit is applied', () => {
-  const keywords = parseKeywords('product engineering|!personal');
+  const keywords = parseKeywords('product engineering|!@personal');
   const filtered = filterResume(source, keywords, { includeProjects: 3 });
   assert.deepEqual(filtered.projects.map(project => project.name), ['0 Step checkout']);
   assert.ok(!renderMarkdown(filtered).includes('### Babysitter'));
