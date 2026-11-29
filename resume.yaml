@@ -19,7 +19,7 @@ basics:
     countryCode: PL
     city: Kraków
   summary: |-
-    Staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3–7 people while remaining hands-on.
+    Staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people while remaining hands-on.
 
     I specialize in **product and platform engineering**, taking ownership from discovery and architecture through implementation, production rollout, and monitoring.
     My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
@@ -88,7 +88,7 @@ work:
             Wrote network-level tests before refactoring the single-file Express service. The proxy verified provider identity against the blockchain and rejected requests when a provider's certificate was missing or invalid.
           keywords: [security]
         - summary: |-
-            **Detected and blocked an attempt to reach internal Kubernetes services** through Akash Console’s public provider proxy.
+            **Detected and blocked an attempt to reach internal Kubernetes services** through Akash Console's public provider proxy.
             Identified unusual request patterns while reviewing production alerts, then added URL validation and DNS checks to block requests targeting internal services and IP addresses.
             The requests began returning HTTP 400 and eventually stopped.
           keywords: [security]
@@ -102,11 +102,11 @@ work:
             Collaborated directly with the customer to reproduce the issue, tested and deployed the fix, and verified the resolution with the customer.
           keywords: [product-engineering]
         - summary: |-
-            **Diagnosed and fixed intermittent Akash Console API high latency** that pushed response times to 7–10 seconds and sometimes caused Kubernetes to restart containers after health-check timeouts.
+            **Diagnosed and fixed intermittent Akash Console API high latency** that pushed response times to 7-10 seconds and sometimes caused Kubernetes to restart containers after health-check timeouts.
             Reproduced the issue locally with API load testing and event-loop delay tracing, then verified that affected requests responded in a few milliseconds in production.
           keywords: [product-engineering]
         - summary: |-
-            **Reduced the risk of post-deployment failures** caused by differences between the Akash Chain SDK’s Go and TypeScript implementations by adding cross-language compatibility tests that checked TypeScript behavior against expected outputs from the Go test suite.
+            **Reduced the risk of post-deployment failures** caused by differences between the Akash Chain SDK's Go and TypeScript implementations by adding cross-language compatibility tests that checked TypeScript behavior against expected outputs from the Go test suite.
           keywords: [platform-engineering, distributed-systems]
     skills: [ts-js, React.js, Next.js, REST, gRPC, Protobuf, PostgreSQL, Docker, Kubernetes, GCP, OTEL, GitHub Actions, Grafana, Prometheus, Jest, Vitest, Helm, Playwright]
 
@@ -134,7 +134,7 @@ work:
             Reconstructed undocumented behavior from the existing code, added unit tests for the Angular implementations, and rolled out changes behind feature flags while monitoring production.
           keywords: [product-engineering]
         - summary: |-
-            **Decreased time to delivery for frontend changes** by introducing GitHub’s merge queue for 20+ frontend developers.
+            **Decreased time to delivery for frontend changes** by introducing GitHub's merge queue for 20+ frontend developers.
             Eliminated the need to update PR branches manually after every change to `main`, helping increase frontend deployments from 10 to 30 per day.
           keywords: [platform-engineering]
         - summary: |-
