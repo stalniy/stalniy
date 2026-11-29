@@ -13,18 +13,22 @@ basics:
     - network: Medium
       url: https://medium.com/@sstotskiy
       username: sstotsky
+    - network: Full CV
+      url: https://sstotskyi.dev
   location:
     countryCode: PL
     city: Kraków
   summary: |-
-    Staff-level software engineer with **18+ years** of experience in software development, including 5 years of building and managing engineering teams of 3–7 people alongside hands-on development.
+    Staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3–7 people while remaining hands-on.
 
-    I specialize in product and platform engineering, taking ownership from discovery and architecture through implementation, production rollout, and monitoring. My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
+    I specialize in **product and platform engineering**, taking ownership from discovery and architecture through implementation, production rollout, and monitoring.
+    My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
+    I've worked directly with customers at established enterprises and on freelance projects to clarify their needs, prototype solutions, and shape the final product.
 
     I use **AI agents** daily, developing custom skills, workflows, and deterministic verification mechanisms to accelerate delivery without compromising software quality.
 
     I've been **contributing to open source** since 2011. In 2017, I created [CASL](https://casl.js.org), a widely adopted TypeScript authorization library with over **11 million monthly downloads**.
-    I've authored **100+ technical blog posts** and have a successful track record of independently acquiring clients, providing technical consulting, and delivering software solutions.
+    I've authored **100+ technical blog posts** and have experience independently acquiring clients, providing technical consulting, and delivering software solutions.
 
 work:
   - name: Overclock Labs
@@ -57,7 +61,7 @@ work:
             Made email delivery idempotent by sending Novu the same idempotency key for each retry, derived from the user ID and notification event.
           keywords: [distributed-systems, product-engineering]
         - summary: |-
-            **Drove discovery, designed the architecture, and implemented a unified TypeScript SDK** for Akash Console and the Akash open-source community.
+            **Owned discovery, designed the architecture, and implemented a unified TypeScript SDK** for Akash Console and the Akash open-source community.
             Consolidated two overlapping libraries into one SDK with browser and Node.js support, TypeScript types, and lazy loading. Coordinated with 3 open-source projects and designed support for gRPC and gRPC Gateway.
           keywords: [platform-engineering, leadership]
         - summary: |-
@@ -94,7 +98,8 @@ work:
             Production incident rate declined after the migration.
           keywords: [platform-engineering]
         - summary: |-
-            **Restored a customer's access to deployment logs** after reproducing a WebSocket failure triggered by an oversized cookie. Debugged the issue directly with the customer, tested and deployed the fix, and had the customer confirm that logs worked again.
+            **Restored a customer's access to deployment logs** after reproducing a WebSocket failure triggered by an oversized cookie.
+            Collaborated directly with the customer to reproduce the issue, tested and deployed the fix, and verified the resolution with the customer.
           keywords: [product-engineering]
         - summary: |-
             **Diagnosed and fixed intermittent Akash Console API high latency** that pushed response times to 7–10 seconds and sometimes caused Kubernetes to restart containers after health-check timeouts.
