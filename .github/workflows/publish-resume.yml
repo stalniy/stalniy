@@ -33,6 +33,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:resume
+        env:
+          EXCLUDE_NETWORK_PROFILES: masterCV
       - run: |
           mkdir -p site/assets
           cp resume.html site/index.html

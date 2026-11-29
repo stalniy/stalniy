@@ -73,13 +73,18 @@ function place(location = {}) {
 }
 
 function header(basics) {
-  const names = { github: 'GitHub', linkedin: 'LinkedIn' };
+  const names = { github: 'GitHub', linkedin: 'LinkedIn', masterCV: 'Full CV' };
+  const excludeNetworkProfiles = process.env.EXCLUDE_NETWORK_PROFILES
+    ? process.env.EXCLUDE_NETWORK_PROFILES.split(' ')
+    : [];
   const contacts = [
     escape(place(basics.location)),
     basics.email && link(basics.email, 'mailto:' + basics.email),
     basics.phone && link(basics.phone, 'tel:' + basics.phone),
     basics.url && link(basics.url, basics.url),
-    ...(basics.profiles || []).map(p => link(names[p.network?.toLowerCase()] || p.network || p.username, p.url))
+    ...(basics.profiles || [])
+      .filter(profile => !excludeNetworkProfiles.includes(profile.network))
+      .map(p => link(names[p.network] || p.network || p.username, p.url))
   ].filter(Boolean);
   return `<header><h1>${escape(basics.name)}</h1>
     ${basics.label ? '<p class="tagline">' + escape(basics.label) + '</p>' : ''}

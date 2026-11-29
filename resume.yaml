@@ -13,7 +13,7 @@ basics:
     - network: Medium
       url: https://medium.com/@sstotskiy
       username: sstotsky
-    - network: Full CV
+    - network: masterCV
       url: https://sstotskyi.dev
   location:
     countryCode: PL
