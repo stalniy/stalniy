@@ -27,6 +27,7 @@ for (const section of ['work', 'projects']) {
     const ownKeywords = item.keywords || [];
     const highlightKeywords = (highlights || []).map(highlight => highlight.keywords || []);
     for (const keyword of [...ownKeywords, ...highlightKeywords.flat()]) {
+      if (keyword[0] === '@') continue;
       const key = normalize(keyword);
       if (!keywordLabels.has(key)) keywordLabels.set(key, keyword);
       keywordCounts.set(key, (keywordCounts.get(key) || 0) + 1);

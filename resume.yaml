@@ -636,7 +636,7 @@ projects:
             For the initial version, I compiled a custom WebAssembly build of FFmpeg to convert video into a browser-supported format.
             But later, I rewrote playback to decode Dahua's RTSP-over-WebSocket stream in the browser using WebCodecs.
           keywords: [product-engineering]
-    keywords: [personal]
+    keywords: ["@personal"]
 
   - name: Babysitter
     startDate: "2020"
@@ -650,7 +650,7 @@ projects:
             My wife, my daughter's grandmother, and I could each record when my daughter woke up or fell asleep with one tap.
             We used daily and monthly summaries alongside reference sleep patterns to decide when to put her to bed and how long to let her sleep.
           keywords: [product-engineering]
-    keywords: [personal]
+    keywords: ["@personal"]
 
   - name: "0 Step checkout"
     roles: [Author]
