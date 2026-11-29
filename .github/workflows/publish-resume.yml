@@ -8,6 +8,7 @@ on:
       - jsonresume-theme/**
       - assets/master-cv-thumbnail.png
       - scripts/build-resume.js
+      - scripts/filter-resume.js
       - scripts/render-markdown.js
       - scripts/jd-match-prompt.js
       - tests/**

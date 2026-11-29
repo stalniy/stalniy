@@ -4,20 +4,20 @@ import yaml from 'js-yaml';
 import { render } from '../jsonresume-theme/index.js';
 import { renderMarkdown } from './render-markdown.js';
 import { fetchSkill, preprocessSkill, generatePrompt, METHODOLOGY_URL } from './jd-match-prompt.js';
+import { normalize, parseKeywords, parseIncludeProjects, filterResume } from './filter-resume.js';
 
 const root = path.resolve(import.meta.dirname, '..');
-const resume = yaml.load(fs.readFileSync(path.join(root, 'resume.yaml'), 'utf8'));
+const source = yaml.load(fs.readFileSync(path.join(root, 'resume.yaml'), 'utf8'));
 
-if (!resume || typeof resume !== 'object' || Array.isArray(resume)) {
+if (!source || typeof source !== 'object' || Array.isArray(source)) {
   throw new Error('resume.yaml must contain a resume object');
 }
+const resume = filterResume(source, parseKeywords(process.env.RESUME_KEYWORDS), {
+  includeProjects: parseIncludeProjects(process.env.RESUME_INCLUDE_PROJECTS)
+});
 
 const resumeMarkdown = renderMarkdown(resume);
 fs.writeFileSync(path.join(root, 'resume.md'), resumeMarkdown);
-
-function normalize(keyword) {
-  return String(keyword).trim().toLowerCase().replace(/\s+/g, '-');
-}
 
 const keywordLabels = new Map();
 const keywordCounts = new Map();

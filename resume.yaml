@@ -619,10 +619,10 @@ projects:
       highlights:
         - summary: Created [Agentic Engineering skills](https://github.com/stalniy/skills) for reviewing software specifications, identifying architectural risks, and
             resolving ambiguous requirements before implementation.
-          keywords: [platform-engineering]
+          keywords: [platform-engineering, agentic-engineering]
         - summary: Developed behavioral evaluations for AI agents and techniques for reducing unnecessary complexity
             while preserving architectural decisions.
-          keywords: [platform-engineering]
+          keywords: [platform-engineering, agentic-engineering]
 
   - name: Real-time Video Player for Dahua
     startDate: "2025"
@@ -636,6 +636,7 @@ projects:
             For the initial version, I compiled a custom WebAssembly build of FFmpeg to convert video into a browser-supported format.
             But later, I rewrote playback to decode Dahua's RTSP-over-WebSocket stream in the browser using WebCodecs.
           keywords: [product-engineering]
+    keywords: [personal]
 
   - name: Babysitter
     startDate: "2020"
@@ -649,6 +650,7 @@ projects:
             My wife, my daughter's grandmother, and I could each record when my daughter woke up or fell asleep with one tap.
             We used daily and monthly summaries alongside reference sleep patterns to decide when to put her to bed and how long to let her sleep.
           keywords: [product-engineering]
+    keywords: [personal]
 
   - name: "0 Step checkout"
     roles: [Author]
@@ -660,7 +662,6 @@ projects:
         - summary: |-
             **Let shoppers review their cart and complete checkout on a single page** by building an independent Magento plugin that combined the cart and checkout steps, removing the need to click through successive screens.
           keywords: [product-engineering]
-
 interests:
   - name: Open source
     keywords: [CASL, UCAST, Ionic, Cordova, Protractor]

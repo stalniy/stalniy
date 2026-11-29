@@ -291,15 +291,15 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
       scope(w, skillNames) +
       (w.highlights?.some(Boolean) ? '<h5>Achievements</h5>' + highlights(w, interactive) : ''), w.custom?.focusTopics,
       interactive ? w.custom?.filterKeywords || [] : undefined, w.custom?.filterOwnKeywords),
-    ).join('') + (interactive ? '<p class="filter-empty" hidden>No experience matches these keywords.</p>' : ''),
+    ).join('') + (interactive && work.length ? '<p class="filter-empty" hidden>No experience matches these keywords.</p>' : ''),
     interactive ? 'experience filter-section' : 'experience'),
     section('Projects I\'m proud of', projects.map(p => entry(
       link(p.name, p.url),
       // resume-cli aliases summary and description before calling the theme.
-      [inline(p.custom?.label || (p.description?.trim() !== p.summary?.trim() && p.description?.trim()) || p.type)],
+      [inline(p.custom?.label || (p.description?.trim() !== p.summary?.trim() && p.description?.trim()) || p.type), p.startDate],
       prose(p.summary) + highlights(p, interactive), p.custom?.focusTopics,
       interactive ? p.custom?.filterKeywords || [] : undefined, p.custom?.filterOwnKeywords
-    )).join('') + (interactive ? '<p class="filter-empty" hidden>No projects match these keywords.</p>' : ''),
+    )).join('') + (interactive && projects.length ? '<p class="filter-empty" hidden>No projects match these keywords.</p>' : ''),
     interactive ? 'filter-section' : ''),
     section('Professional Skills', skillRows(skills)),
     section('Education', education.map(e => entry(escape([e.studyType, e.area].filter(Boolean).join(' in ')),
