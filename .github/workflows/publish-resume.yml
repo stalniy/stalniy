@@ -36,6 +36,7 @@ jobs:
           cp resume.html site/resume.html
           cp resume.md site/resume.md
           cp robots.txt site/robots.txt
+          cp sitemap.xml site/sitemap.xml
           cp assets/favicon.svg site/favicon.svg
           cp assets/favicon.png site/favicon.png
           cp assets/master-cv-thumbnail.png site/assets/master-cv-thumbnail.png
