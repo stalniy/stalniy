@@ -99,6 +99,15 @@ test('project inclusion accepts true, false, or a maximum count', () => {
   assert.throws(() => parseIncludeProjects('1.5'), /RESUME_INCLUDE_PROJECTS/);
 });
 
+test('hiding email removes it from every resume format without changing the source', () => {
+  const filtered = filterResume(source, [], { hideEmail: true });
+  assert.ok(source.basics.email);
+  assert.ok(!Object.hasOwn(filtered.basics, 'email'));
+  assert.ok(!renderMarkdown(filtered).includes(source.basics.email));
+  assert.ok(!render(filtered, { interactive: true }).includes(source.basics.email));
+  assert.ok(!JSON.stringify(filtered).includes(source.basics.email));
+});
+
 test('excluding projects works with and without keyword filters in every output', () => {
   for (const keywords of [[], parseKeywords('security|leadership:1')]) {
     const filtered = filterResume(source, keywords, { includeProjects: false });

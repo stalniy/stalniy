@@ -1,0 +1,58 @@
+# Resume
+
+The source resume is [`resume.yaml`](resume.yaml). Run these commands from the `resume/` directory with Node.js 24:
+
+```sh
+npm ci
+```
+
+`npm run build:resume` generates `resume.html`, `resume.md`, and `resume.json`. The build fetches a pinned JD matching skill from GitHub for the interactive HTML page, so it needs network access.
+
+## Environment variables
+
+| Variable | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `RESUME_KEYWORDS` | Pipe-separated keyword expressions | Unset (no keyword filtering) | Selects work and projects by keyword. A `:N` or `;N` suffix limits matching highlights per entry to `N`; `!keyword` excludes matching entries and highlights. Spaces and underscores in keywords are treated like hyphens. |
+| `RESUME_INCLUDE_PROJECTS` | `true`, `false`, or a non-negative integer | `true` | Includes all projects, omits them, or keeps at most the specified number after keyword filtering. |
+| `RESUME_HIDE_EMAIL` | `true` or any other value | Unset (email shown) | `true` removes the email address from HTML, Markdown, JSON, and the PDF generated from JSON. |
+| `EXCLUDE_NETWORK_PROFILES` | Space-separated profile names, such as `masterCV Medium` | Unset (all profiles shown) | Omits those links from the HTML and PDF header. It does not remove profiles from Markdown or JSON. Names must match the `network` values in `resume.yaml`. |
+
+The publish workflow sets `RESUME_HIDE_EMAIL=true` and `EXCLUDE_NETWORK_PROFILES=masterCV` for the public site. Set variables on a local command to make a different version.
+
+### Keyword tags and exclusions
+
+Add keywords to work entries, projects, or individual highlights in `resume.yaml`. A keyword beginning with `@`, such as `@personal`, is an internal tag: it does not appear as a button in the HTML keyword toolbar, but it can still be used in `RESUME_KEYWORDS`. It remains in generated `resume.json`.
+
+Prefix a keyword with `!` in `RESUME_KEYWORDS` to exclude entries tagged with it and individual highlights tagged with it. The match is exact after normalizing spaces and underscores to hyphens, so use `!@personal` to exclude `@personal`; `!personal` does not match that tag. Exclusions can stand alone or be combined with inclusion keywords. For example:
+
+```sh
+RESUME_KEYWORDS='!@personal' npm run build:resume
+RESUME_KEYWORDS='product-engineering|!@personal' npm run render
+```
+
+These commands omit projects tagged `@personal` from the generated resume. An excluded highlight is removed without using up a `:N` highlight limit. Once any keyword filter is set, the generated resume keeps at most four matching work entries.
+
+## Generate a version with email
+
+**HTML:**
+
+```sh
+RESUME_HIDE_EMAIL=false npm run build:resume
+```
+
+Open `resume.html`. This command also updates `resume.md` and `resume.json` with the email from `resume.yaml`.
+
+**PDF:** Install the JSON Resume CLI once, then run the render script:
+
+```sh
+npm install --global resume-cli
+RESUME_HIDE_EMAIL=false npm run render
+```
+
+The result is `resume.pdf`. `npm run render` first rebuilds `resume.json` and then exports it through the local theme, so the email appears in the PDF too.
+
+For a tailored version, prefix either command with filters, for example:
+
+```sh
+RESUME_KEYWORDS='security|leadership:2' RESUME_INCLUDE_PROJECTS=2 RESUME_HIDE_EMAIL=false npm run render
+```

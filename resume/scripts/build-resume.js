@@ -13,7 +13,8 @@ if (!source || typeof source !== 'object' || Array.isArray(source)) {
   throw new Error('resume.yaml must contain a resume object');
 }
 const resume = filterResume(source, parseKeywords(process.env.RESUME_KEYWORDS), {
-  includeProjects: parseIncludeProjects(process.env.RESUME_INCLUDE_PROJECTS)
+  includeProjects: parseIncludeProjects(process.env.RESUME_INCLUDE_PROJECTS),
+  hideEmail: process.env.RESUME_HIDE_EMAIL === 'true'
 });
 
 const resumeMarkdown = renderMarkdown(resume);

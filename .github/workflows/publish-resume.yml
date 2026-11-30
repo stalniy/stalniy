@@ -30,11 +30,13 @@ jobs:
       - run: npm run build:resume
         env:
           EXCLUDE_NETWORK_PROFILES: masterCV
+          RESUME_HIDE_EMAIL: 'true'
       - run: |
           mkdir -p site/assets
           cp resume.html site/index.html
           cp resume.html site/resume.html
           cp resume.md site/resume.md
+          cp 404.html site/404.html
           cp robots.txt site/robots.txt
           cp sitemap.xml site/sitemap.xml
           cp assets/favicon.svg site/favicon.svg

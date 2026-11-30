@@ -29,7 +29,12 @@ function parseIncludeProjects(value) {
   throw new Error('RESUME_INCLUDE_PROJECTS must be "true", "false", or a non-negative integer.');
 }
 
-function filterResume(resume, keywords, { includeProjects = true } = {}) {
+function filterResume(rawResume, keywords, { includeProjects = true, hideEmail = false } = {}) {
+  let resume = rawResume;
+  if (hideEmail) {
+    resume = { ...resume, basics: { ...resume.basics } };
+    delete resume.basics.email;
+  }
   const limitProjects = projects => includeProjects === true ? projects :
     includeProjects === false ? [] : projects.slice(0, includeProjects);
   if (!keywords.length) return includeProjects === true ? resume :
