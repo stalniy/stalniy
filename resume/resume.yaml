@@ -660,6 +660,20 @@ projects:
           keywords: [product-engineering]
     keywords: ["@personal"]
 
+  - name: GoUpBoard
+    roles: [Author]
+    type: auction seller tool
+    custom:
+      label: Auction listing panels
+      highlights:
+        - summary: |-
+            **Architected, developed, and released GoUpBoard**, owning the auction seller tool end to end from design through operation.
+            It helped sellers promote listings with customizable panels of items and usage statistics, and attracted a few paying customers.
+            Built it with Ruby on Rails, MySQL, and Redis, using background jobs and site crawling to gather and update listing data.
+          keywords: [product-engineering]
+        - summary: Wrote a Chrome extension that inserted or updated the panel across all of a seller's product listings.
+          keywords: [product-engineering]
+
   - name: "0 Step checkout"
     roles: [Author]
     startDate: "2012"
