@@ -661,6 +661,7 @@ projects:
     keywords: ["@personal"]
 
   - name: GoUpBoard
+    startDate: "2014"
     roles: [Author]
     type: auction seller tool
     custom:
