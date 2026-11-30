@@ -646,6 +646,27 @@ projects:
           keywords: [product-engineering]
     keywords: ["@personal"]
 
+  - name: Smart Home with Home Assistant
+    startDate: "2023"
+    roles: [Author, Contributor]
+    type: personal project
+    custom:
+      label: Home automation
+      highlights:
+        - summary: |-
+            **Made my house smart with Home Assistant**, from adapting electrical circuits and installing smart devices and sensors
+            to integrating my solar power station and converting a conventional door lock into a smart one.
+          keywords: [product-engineering]
+        - summary: |-
+            **Contributed to Python Home Assistant integrations** for Dahua devices, solar power prediction, and LuxPower inverters,
+            including converting the LuxPower integration from synchronous to asynchronous Python.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Investigated my heater's eBUS protocol with ebusd**, discovered and documented its registers,
+            and integrated the heater with Home Assistant.
+          keywords: [product-engineering]
+    keywords: ["@personal"]
+
   - name: Babysitter
     startDate: "2020"
     roles: [Author]
