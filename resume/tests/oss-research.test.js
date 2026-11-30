@@ -16,8 +16,8 @@ test('research action follows contact links and stays out of print output', () =
   const css = fs.readFileSync(path.join(root, 'jsonresume-theme/style.css'), 'utf8');
   assert.match(html, /<\/header><div class="research-action-row">[\s\S]*?<\/div><section class="summary">/);
   assert.match(html, /<span>Explore my open-source work with AI<\/span><\/button>/);
-  assert.match(css, /\.research-action \{[^}]*padding: 0; border: 0; background: none; color: #215347; font: inherit;/);
-  assert.match(css, /\.research-action:focus-visible \{[^}]*outline: 2px solid #215347/);
+  assert.match(css, /\.research-action \{[^}]*padding: 0; border: 0; background: none; color: #245A81; font: inherit;/);
+  assert.match(css, /\.research-action:focus-visible \{[^}]*outline: 2px solid #245A81/);
   assert.match(css, /@media screen and \(max-width: 640px\)[\s\S]*?\.book-call, \.match-action \{ min-height: 44px;/);
   assert.match(html, /<dialog class="match-dialog research-dialog"[^>]*aria-labelledby="research-title"[^>]*aria-describedby="research-description"/);
   assert.match(html, /<details id="research-prompt-details"><summary>View research prompt<\/summary>/);
