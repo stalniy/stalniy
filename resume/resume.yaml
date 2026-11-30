@@ -378,6 +378,14 @@ education:
     summary: Faculty of Electronics, Department of Telecommunication Systems and Networks.
 
 certificates:
+  - name: "Leadership: Practical Leadership Skills"
+    issuer: Udemy
+    date: "2018-07"
+    url: https://www.udemy.com/certificate/UC-ZYOOAP7C/
+  - name: "M102: MongoDB for DBAs"
+    issuer: MongoDB University
+    date: "2017-07"
+    summary: Completed the retired course on MongoDB cluster management, replication, and sharding.
   - name: Harzburg Certificate in Project Management
     issuer: International Management Academy
     date: "2013"
