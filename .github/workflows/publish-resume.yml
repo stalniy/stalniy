@@ -35,7 +35,7 @@ jobs:
           mkdir -p site/assets
           cp resume.html site/index.html
           cp resume.html site/resume.html
-          cp resume.html site/cv1.html
+          cp resume.html site/v1.html
           cp resume.md site/resume.md
           cp 404.html site/404.html
           cp robots.txt site/robots.txt
