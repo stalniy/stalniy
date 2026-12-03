@@ -46,6 +46,7 @@ test('interactive CV includes accessible actions and print exclusions', () => {
   assert.doesNotMatch(html, /<main>[\s\S]*id="download-pdf"[\s\S]*<\/main>/);
   assert.match(html, /jd-match-provider-click/);
   assert.match(css, /@media screen and \(max-width: 640px\)[\s\S]*?\.cv-actions \{[^}]*flex-direction: row/);
+  assert.match(css, /\.cv-actions button \{[^}]*flex-direction: column;[^}]*min-height: 56px;/);
   assert.match(css, /@media print \{[^}]*\.cv-actions, \.match-dialog, \.research-action-row \{ display: none !important/);
   assert.ok(!print.includes('class="cv-actions"'));
   assert.ok(!print.includes('<dialog'));

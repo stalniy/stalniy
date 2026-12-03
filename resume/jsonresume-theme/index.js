@@ -249,7 +249,6 @@ const pdfScript = `<script>
     button.setAttribute('aria-busy', 'true');
 
     let overlay;
-    let downloadFailed = false;
     try {
       const content = document.querySelector('main').cloneNode(true);
       content.classList.add('pdf-export');
@@ -264,14 +263,13 @@ const pdfScript = `<script>
         html2canvas: { scale: 2, logging: false },
         pagebreak: { mode: 'css', avoid: ['header', 'h2', 'h3', '.scope-row', 'h5', 'p'] }
       }).from(content).toContainer().get('overlay', element => { overlay = element; }).save();
-    } catch {
-      downloadFailed = true;
+    } catch (error) {
+      window.print();
     } finally {
       overlay?.remove();
       button.removeAttribute('aria-busy');
       button.removeAttribute('aria-disabled');
     }
-    if (downloadFailed) window.print();
   });
 })();
 </script>`;

@@ -18,7 +18,6 @@ test('research action follows contact links and stays out of print output', () =
   assert.match(html, /<span>Explore my open-source work with AI<\/span><\/button>/);
   assert.match(css, /\.research-action \{[^}]*padding: 0; border: 0; background: none; color: #245A81; font: inherit;/);
   assert.match(css, /\.research-action:focus-visible \{[^}]*outline: 2px solid #245A81/);
-  assert.match(css, /@media screen and \(max-width: 640px\)[\s\S]*?\.book-call, \.match-action \{ min-height: 44px;/);
   assert.match(html, /<dialog class="match-dialog research-dialog"[^>]*aria-labelledby="research-title"[^>]*aria-describedby="research-description"/);
   assert.match(html, /<details id="research-prompt-details"><summary>View research prompt<\/summary>/);
   assert.match(html, /<ol class="research-steps"><li>Copy the research prompt\.<\/li><li>Open your preferred AI assistant with web research enabled\.<\/li><li>Paste the prompt and start research\.<\/li><\/ol>/);
