@@ -8,6 +8,7 @@
     "render": "npm run build:resume && resume export resume.pdf --resume resume.json --theme ./jsonresume-theme"
   },
   "dependencies": {
+    "html2pdf.js": "0.14.0",
     "js-yaml": "^4.3.2",
     "marked": "^17.0.6"
   },

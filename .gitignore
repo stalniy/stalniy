@@ -8,4 +8,5 @@ resume.focus.json
 resume.focus.html
 resume.focus.pdf
 resume.md
+resume/assets/html2pdf.bundle.min.js*
 resume/site/

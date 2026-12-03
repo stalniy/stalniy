@@ -177,9 +177,11 @@ function toolbar(keywords) {
 
 const bookCall = `<button type="button" class="book-call" data-umami-event="book-call-click" data-cal-link="sstotskyi/15min" data-cal-namespace="15min" data-cal-config='{"theme":"light","layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"auto"}'><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Book a call</span></button>`;
 
+const downloadPdf = `<button type="button" class="pdf-action" id="download-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download PDF</span></button>`;
+
 function matchUi(prompt, methodologyUrl) {
   const safePrompt = JSON.stringify(prompt).replace(/</g, '\\u003c');
-  return `<div class="cv-actions"><button type="button" class="match-action" id="open-match"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h9l4 4V14M5 3.5v17h9M14 3.5V8h4M8 11h6M8 14h4"/><path d="m18 16 .7 1.8L20.5 18.5l-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7L18 16Z"/><path d="M21 13v2M20 14h2"/></svg><span class="match-label">Match to your role</span><span class="match-label-short">Match role</span></button>${bookCall}</div>
+  return `<div class="cv-actions"><button type="button" class="match-action" id="open-match"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h9l4 4V14M5 3.5v17h9M14 3.5V8h4M8 11h6M8 14h4"/><path d="m18 16 .7 1.8L20.5 18.5l-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7L18 16Z"/><path d="M21 13v2M20 14h2"/></svg><span class="match-label">Match to your role</span><span class="match-label-short">Match role</span></button>${bookCall}${downloadPdf}</div>
 <dialog class="match-dialog" id="match-dialog" aria-labelledby="match-title" aria-describedby="match-description">
   <div class="match-dialog-inner"><button type="button" class="match-close" id="close-match" aria-label="Close dialog">×</button>
     <h2 id="match-title">Match to your role</h2>
@@ -222,6 +224,57 @@ function matchUi(prompt, methodologyUrl) {
 function researchAction() {
   return `<div class="research-action-row"><button type="button" class="research-action" id="open-research" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M18 3v4M16 5h4"/></svg><span>Explore my open-source work with AI</span></button></div>`;
 }
+
+const pdfScript = `<script>
+(() => {
+  const button = document.getElementById('download-pdf');
+
+  function loadPdfLibrary() {
+    if (window.html2pdf) return;
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = './assets/html2pdf.bundle.min.js';
+      script.onload = resolve;
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('Could not load html2pdf.js'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  button.addEventListener('click', async () => {
+    if (button.hasAttribute('aria-disabled')) return;
+    button.setAttribute('aria-disabled', 'true');
+    button.setAttribute('aria-busy', 'true');
+
+    let overlay;
+    let downloadFailed = false;
+    try {
+      const content = document.querySelector('main').cloneNode(true);
+      content.classList.add('pdf-export');
+      content.querySelectorAll('[hidden], .research-action-row').forEach(element => element.remove());
+
+      await loadPdfLibrary();
+      await window.html2pdf().set({
+        filename: 'Serhii_Stotskyi_CV.pdf',
+        // A 672 × 1050 CSS pixel content area keeps the layout and canvas page breaks aligned.
+        margin: [24, 42.28, 30.39, 49],
+        jsPDF: { unit: 'pt', format: 'a4' },
+        html2canvas: { scale: 2, logging: false },
+        pagebreak: { mode: 'css', avoid: ['header', 'h2', 'h3', '.scope-row', 'h5', 'p'] }
+      }).from(content).toContainer().get('overlay', element => { overlay = element; }).save();
+    } catch {
+      downloadFailed = true;
+    } finally {
+      overlay?.remove();
+      button.removeAttribute('aria-busy');
+      button.removeAttribute('aria-disabled');
+    }
+    if (downloadFailed) window.print();
+  });
+})();
+</script>`;
 
 function researchUi() {
   const safePrompt = JSON.stringify(OSS_RESEARCH_PROMPT).replace(/</g, '\\u003c');
@@ -314,7 +367,7 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
     // section('Interests', list(interests.map(i => [escape(i.name), (i.keywords || []).map(escape).join(', ')].filter(Boolean).join(' — ')))),
     // section('References', references.map(r => entry(escape(r.name), [], prose(r.reference))).join(''))
   ];
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(basics.name || 'Resume')}</title><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">${interactive ? '<link rel="alternate" type="text/markdown" href="/resume.md" title="Markdown resume">' + socialMeta(basics) : ''}<style>${css}</style></head><body>${interactive ? toolbar(keywords) : ''}<main>${header(basics)}${interactive ? researchAction() : ''}${sections.join('')}</main>${interactive ? matchUi(matchPrompt, methodologyUrl) + researchUi() + filterScript : ''}
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(basics.name || 'Resume')}</title><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">${interactive ? '<link rel="alternate" type="text/markdown" href="/resume.md" title="Markdown resume">' + socialMeta(basics) : ''}<style>${css}</style></head><body>${interactive ? toolbar(keywords) : ''}<main>${header(basics)}${interactive ? researchAction() : ''}${sections.join('')}</main>${interactive ? matchUi(matchPrompt, methodologyUrl) + researchUi() + filterScript + pdfScript : ''}
   <!-- Cal element-click embed code begins -->
   <script type="text/javascript">
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");

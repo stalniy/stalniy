@@ -49,6 +49,9 @@ for (const section of ['work', 'projects']) {
 fs.writeFileSync(path.join(root, 'resume.json'), JSON.stringify(resume, null, 2) + '\n');
 async function buildHtml() {
   const methodology = preprocessSkill(await fetchSkill());
+  for (const file of ['html2pdf.bundle.min.js', 'html2pdf.bundle.min.js.LICENSE.txt']) {
+    fs.copyFileSync(new URL(import.meta.resolve('html2pdf.js/dist/' + file)), path.join(root, 'assets', file));
+  }
   fs.writeFileSync(path.join(root, 'resume.html'), render(resume, {
     interactive: true,
     matchPrompt: generatePrompt(methodology, resumeMarkdown),

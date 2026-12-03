@@ -41,7 +41,9 @@ test('interactive CV includes accessible actions and print exclusions', () => {
   assert.match(html, /<label for="match-jd">/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(html, /navigator\.clipboard\.writeText\(text\)/);
-  assert.match(html, /data-umami-event="book-call-click"/);
+  const floatingActions = html.match(/<div class="cv-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.match(floatingActions, /id="open-match"[\s\S]*data-umami-event="book-call-click"[\s\S]*id="download-pdf"/);
+  assert.doesNotMatch(html, /<main>[\s\S]*id="download-pdf"[\s\S]*<\/main>/);
   assert.match(html, /jd-match-provider-click/);
   assert.match(css, /@media screen and \(max-width: 640px\)[\s\S]*?\.cv-actions \{[^}]*flex-direction: row/);
   assert.match(css, /@media print \{[^}]*\.cv-actions, \.match-dialog, \.research-action-row \{ display: none !important/);
