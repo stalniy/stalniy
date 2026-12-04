@@ -667,6 +667,51 @@ projects:
           keywords: [product-engineering]
     keywords: ["@personal"]
 
+  - name: YouCan
+    startDate: "2021"
+    endDate: "2022"
+    roles: [team lead, contributor]
+    type: recruitment system
+    summary: |-
+      **YouCan** is a multilingual recruitment platform connecting candidates with employers.
+      I led technical delivery while contributing hands-on across the API, web app, admin tools, devops, and supporting services.
+    custom:
+      highlights:
+        - summary: |-
+            **Enabled paid recruiter subscriptions and premium hiring actions** such as unlocking candidate contacts and promoting vacancies.
+            Integrated LiqPay checkout, billing and cancellation, and added balance checks and the corresponding recruiter UI.
+          keywords: [product-engineering, security]
+        - summary: |-
+            **Gave candidates and recruiters one place to manage hiring conversations and application status.**
+            Built application routes and events for timely updates, and added chat and status actions to the application UI.
+          keywords: [product-engineering]
+        - summary: |-
+            **Created a trackable path from external lead forms to candidate registration.**
+            Captured referral and UTM data across landing pages and an embedded quiz, connected the quiz to candidate registration, and triggered phone verification.
+          keywords: [product-engineering]
+        - summary: |-
+            **Made job listings usable in more languages and markets** by adding Polish and Czech language support, translating vacancy content using Google Translate API, and localizing listing and location data.
+          keywords: [product-engineering]
+        - summary: |-
+            **Enabled employers to register their own companies and receive trial access** while keeping listings subject to moderation.
+            Added company registration and moderation rules, with a trial subscription on activation.
+          keywords: [product-engineering]
+        - summary: |-
+            **Made vacancy and company pages accessible to search crawlers.**
+            Built a cached prerendering service with reusable browser pages and generated sitemap entries from API data.
+          keywords: [product-engineering, platform-engineering]
+        - summary: |-
+            **Made API changes easier to adopt across the main UI and admin apps** by generating a typed SDK from API schemas.
+            Created a shared `dx` package for linting, tests, hooks, and releases.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Improved the reliability of candidate verification** by moving SMS verification to Twilio and
+            making lead registration an atomic database update.
+          keywords: [platform-engineering, security]
+        - summary: |-
+            **Owned technical delivery** as both an individual contributor and team lead, bringing paid contributors onto the project and reviewing their work.
+          keywords: [people-management, leadership]
+
   - name: Babysitter
     startDate: "2020"
     roles: [Author]
@@ -694,6 +739,8 @@ projects:
             Built it with Ruby on Rails, MySQL, and Redis, using background jobs and site crawling to gather and update listing data.
           keywords: [product-engineering]
         - summary: Wrote a Chrome extension that inserted or updated the panel across all of a seller's product listings.
+          keywords: [product-engineering]
+        - summary: Integrated online payments via Liqpay - Ukrainian payment provider
           keywords: [product-engineering]
 
   - name: "0 Step checkout"

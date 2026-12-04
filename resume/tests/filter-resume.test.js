@@ -42,7 +42,7 @@ test('multiple categories match by union; unrelated projects disappear from ever
   const filtered = filterResume(source, parseKeywords('security|people management'));
   assert.deepEqual(filtered.work.map(item => item.name),
     ['Overclock Labs', 'Infozahyst', 'Namecheap Inc', 'Ciklum (outstaff)']);
-  assert.deepEqual(filtered.projects.map(item => item.name), ['CASL and UCAST']);
+  assert.deepEqual(filtered.projects.map(item => item.name), ['CASL and UCAST', 'YouCan']);
   const markdown = renderMarkdown(filtered);
   const html = render(filtered);
   assert.ok(markdown.includes('### CASL and UCAST'));
@@ -51,10 +51,20 @@ test('multiple categories match by union; unrelated projects disappear from ever
 });
 
 test('omits the projects section when the selected category has no matching projects', () => {
-  const filtered = filterResume(source, parseKeywords('people management'));
+  const filtered = filterResume(source, parseKeywords('distributed systems'));
   assert.deepEqual(filtered.projects, []);
   assert.ok(!renderMarkdown(filtered).includes('## Projects'));
   assert.ok(!render(filtered, { interactive: true }).includes("Projects I'm proud of"));
+});
+
+test('leadership and people management each select the YouCan technical delivery highlight', () => {
+  for (const keyword of ['leadership', 'people management']) {
+    const filtered = filterResume(source, parseKeywords(keyword));
+    const youCan = filtered.projects.find(project => project.name === 'YouCan');
+    assert.ok(youCan, keyword);
+    assert.equal(youCan.custom.highlights.length, 1, keyword);
+    assert.match(youCan.custom.highlights[0].summary, /Owned technical delivery/, keyword);
+  }
 });
 
 test('agentic engineering includes the AI skills project', () => {
@@ -117,7 +127,7 @@ test('excluding projects works with and without keyword filters in every output'
   }
   assert.equal(filterResume(source, []).projects.length, source.projects.length);
   assert.deepEqual(filterResume(source, parseKeywords('security')).projects.map(item => item.name),
-    ['CASL and UCAST']);
+    ['CASL and UCAST', 'YouCan']);
 });
 
 test('numeric project limit applies after keyword matching', () => {
@@ -133,8 +143,8 @@ test('numeric project limit applies after keyword matching', () => {
 
 test('exclusion removes tagged projects before the project limit is applied', () => {
   const keywords = parseKeywords('product engineering|!@personal');
-  const filtered = filterResume(source, keywords, { includeProjects: 3 });
-  assert.deepEqual(filtered.projects.map(project => project.name), ['GoUpBoard', '0 Step checkout']);
+  const filtered = filterResume(source, keywords, { includeProjects: 2 });
+  assert.deepEqual(filtered.projects.map(project => project.name), ['YouCan', 'GoUpBoard']);
   assert.ok(!renderMarkdown(filtered).includes('### Babysitter'));
   assert.ok(!render(filtered).includes('Real-time Video Player for Dahua'));
 });
