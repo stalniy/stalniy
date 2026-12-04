@@ -728,7 +728,7 @@ projects:
 
   - name: GoUpBoard
     startDate: "2014"
-    roles: [Author]
+    roles: [Cofounder]
     type: auction seller tool
     custom:
       label: Auction listing panels
@@ -738,9 +738,12 @@ projects:
             It helped sellers promote listings with customizable panels of items and usage statistics, and attracted a few paying customers.
             Built it with Ruby on Rails, MySQL, and Redis, using background jobs and site crawling to gather and update listing data.
           keywords: [product-engineering]
-        - summary: Wrote a Chrome extension that inserted or updated the panel across all of a seller's product listings.
+        - summary: |-
+            **Let sellers publish and update promotional panels across all their auction listings without editing each listing by hand.**
+            Built a Chrome extension that applied panel changes across a seller's listings.
           keywords: [product-engineering]
-        - summary: Integrated online payments via Liqpay - Ukrainian payment provider
+        - summary: |-
+            **Enabled auction sellers to pay for GoUpBoard online** by integrating LiqPay checkout and online payment processing.
           keywords: [product-engineering]
 
   - name: "0 Step checkout"
