@@ -754,8 +754,17 @@ projects:
     custom:
       highlights:
         - summary: |-
-            **Let shoppers review their cart and complete checkout on a single page** by building an independent Magento plugin that combined the cart and checkout steps, removing the need to click through successive screens.
+            **Enabled customers to place orders directly from the cart page** by combining customer details, shipping, payment, and order confirmation in one checkout flow.
           keywords: [product-engineering]
+        - summary: |-
+            **Helped customers see up-to-date checkout information** by updating the page asynchronously whenever they edited their cart, changed shipping details or payment methods, or applied a coupon.
+          keywords: [product-engineering]
+        - summary: |-
+            **Made checkout easier to tailor to different stores** by adding configurable address fields, location autocomplete, and account password options.
+          keywords: [product-engineering, platform-engineering]
+        - summary: |-
+            **Supported more orders through the new checkout flow** by handling payment redirects, 3D Secure verification, and zero total orders.
+          keywords: [product-engineering, security]
 interests:
   - name: Open source
     keywords: [CASL, UCAST, Ionic, Cordova, Protractor]

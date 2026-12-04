@@ -42,7 +42,7 @@ test('multiple categories match by union; unrelated projects disappear from ever
   const filtered = filterResume(source, parseKeywords('security|people management'));
   assert.deepEqual(filtered.work.map(item => item.name),
     ['Overclock Labs', 'Infozahyst', 'Namecheap Inc', 'Ciklum (outstaff)']);
-  assert.deepEqual(filtered.projects.map(item => item.name), ['CASL and UCAST', 'YouCan']);
+  assert.deepEqual(filtered.projects.map(item => item.name), ['CASL and UCAST', 'YouCan', '0 Step checkout']);
   const markdown = renderMarkdown(filtered);
   const html = render(filtered);
   assert.ok(markdown.includes('### CASL and UCAST'));
@@ -127,7 +127,7 @@ test('excluding projects works with and without keyword filters in every output'
   }
   assert.equal(filterResume(source, []).projects.length, source.projects.length);
   assert.deepEqual(filterResume(source, parseKeywords('security')).projects.map(item => item.name),
-    ['CASL and UCAST', 'YouCan']);
+    ['CASL and UCAST', 'YouCan', '0 Step checkout']);
 });
 
 test('numeric project limit applies after keyword matching', () => {
