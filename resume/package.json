@@ -5,7 +5,7 @@
   "scripts": {
     "build:resume": "node scripts/build-resume.js",
     "test": "node --test tests/*.test.js",
-    "render": "npm run build:resume && resume export resume.pdf --resume resume.json --theme ./jsonresume-theme"
+    "render": "npm run build:resume && node scripts/export-pdf.js"
   },
   "dependencies": {
     "html2pdf.js": "0.14.0",

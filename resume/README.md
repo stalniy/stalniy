@@ -50,6 +50,7 @@ RESUME_HIDE_EMAIL=false npm run render
 ```
 
 The result is `resume.pdf`. `npm run render` first rebuilds `resume.json` and then exports it through the local theme, so the email appears in the PDF too.
+On macOS, the render script uses Chrome from `/Applications/Google Chrome.app` when it is installed. To use another Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable path.
 
 For a tailored version, prefix either command with filters, for example:
 
