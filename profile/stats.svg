@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Serhii Stotskyi&#39;s GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 8094, Total Commits  (last year) : 1037, Total PRs: 1528, Total Issues: 578, Contributed to (last year): 17</desc>
+        <desc id="descId">Total Stars Earned: 8096, Total Commits  (last year) : 1037, Total PRs: 1528, Total Issues: 578, Contributed to (last year): 17</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 3.4653975915320023;
+        stroke-dashoffset: 3.465271310990875;
       }
     }
   
