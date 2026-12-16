@@ -624,28 +624,35 @@ projects:
     custom:
       label: Authorization tooling
       highlights:
-        - summary: Created and for nearly a decade have maintained [CASL](https://casl.js.org/), an open-source authorization library covering
+        - summary: |-
+            **Created and maintained [CASL](https://casl.js.org/)**, an open-source authorization library covering
             the entire JavaScript/TypeScript stack, with 11M+ monthly npm downloads.
           keywords: [platform-engineering, security]
-        - summary: Designed [UCAST](https://github.com/stalniy/ucast) to represent and evaluate authorization rules and translate conditions into SQL queries.
+        - summary: |-
+            **Created [UCAST](https://github.com/stalniy/ucast)**, a shared representation for evaluating authorization rules and translating conditions into SQL queries.
             Its format was adopted by [Open Policy Agent](https://www.openpolicyagent.org/docs/filtering/ucast-syntax) and [Cerbos](https://www.cerbos.dev/ecosystem/ucast) for data filtering.
           keywords: [platform-engineering, security]
+        - summary: |-
+            **I wrote the original [CASL documentation](https://casl.js.org/v7/en/guide/intro/) myself**, before generative AI tools became widely available.
+            To help developers apply the same authorization rules across the stack, I wrote guides and code examples covering the frontend, backend, and database.
+            AI coding agents can now discover and read the same guides in [Markdown](https://casl.js.org/v7/en/guide/intro/index.md).
+          keywords: [platform-engineering, agentic-engineering]
         - summary: Presented at JSFest conference on using CASL to implement authorization across the TypeScript stack, showing how developers could define authorization rules in one place and apply them across the application.
           keywords: [leadership]
     keywords: [leadership, security]
 
-  - name: AI skills
+  - name: AI Agent Skills & Behavioral Evals
     startDate: "2026"
     type: open source
     roles: [Author]
     custom:
       label: Spec-Driven Development
       highlights:
-        - summary: Created [Agentic Engineering skills](https://github.com/stalniy/skills) for reviewing software specifications, identifying architectural risks, and
-            resolving ambiguous requirements before implementation.
+        - summary: |-
+            Created open-source [AI agent skills](https://github.com/stalniy/skills) that guide coding agents through specification reviews, architectural risk assessment, and clarification of ambiguous requirements before implementation.
           keywords: [platform-engineering, agentic-engineering]
-        - summary: Developed behavioral evaluations for AI agents and techniques for reducing unnecessary complexity
-            while preserving architectural decisions.
+        - summary: |-
+            Developed behavioral evaluations (evals) for AI skills using judge and classification/extraction based approaches.
           keywords: [platform-engineering, agentic-engineering]
 
   - name: Real-time Video Player for Dahua
