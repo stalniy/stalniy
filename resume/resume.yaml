@@ -39,7 +39,8 @@ work:
     description: |-
       [Akash Console](https://github.com/akash-network/console) is the open-source dashboard developers use to deploy and manage workloads on a decentralised cloud compute marketplace.
     summary: |
-      Shared ownership of Akash Console services in a 3 developer team and served as the primary owner of the TypeScript blockchain SDK.
+      Shared ownership of Akash Console services in a three-developer team, taking features from discovery and technical design through implementation, testing, production rollout, monitoring, and on-call support.
+      Served as primary owner of provider-inventory, provider-proxy services and the TypeScript blockchain SDK.
       **Worked directly with customers and stakeholders**, took features from discovery through production rollout using feature flags and monitoring, maintained Kubernetes infrastructure, and participated in on-call support.
       Used **AI spec-driven development** to implement Akash Console features from writing and grilling specifications to implementation and testing.
       Co-authored Akash Enhancement Proposals (AEPs) for the [Chain SDK](https://akash.network/roadmap/aep-56/), [Console Bid Screening](https://akash.network/roadmap/aep-67/), and [Console: Data Persistence and Secrets](https://akash.network/roadmap/aep-92/).
@@ -108,7 +109,11 @@ work:
         - summary: |-
             **Reduced the risk of post-deployment failures** caused by differences between the Akash Chain SDK's Go and TypeScript implementations by adding cross-language compatibility tests that checked TypeScript behavior against expected outputs from the Go test suite.
           keywords: [platform-engineering, distributed-systems]
-    skills: [ts-js, React.js, Next.js, REST, gRPC, Protobuf, PostgreSQL, Docker, Kubernetes, GCP, OTEL, GitHub Actions, Grafana, Prometheus, Jest, Vitest, Helm, Playwright]
+        - summary: |-
+            **Standardized Kubernetes deployments across Akash Console services** by moving shared configuration into a reusable [Helm library chart](https://github.com/akash-network/helm-charts/pulls?q=is%3Apr+state%3Aclosed+author%3Astalniy) and adding a pre-install hook to run database migrations.
+            Used production metrics to tune resource allocations and OpenTelemetry configuration.
+          keywords: [platform-engineering]
+    skills: [ts-js, React.js, Next.js, REST, gRPC, Protobuf, PostgreSQL, pg-boss, Docker, Kubernetes, GCP, OTEL, GitHub Actions, Grafana, Prometheus, Jest, Vitest, Helm, Playwright]
 
   - name: Printify Inc.
     location: Remote
@@ -221,7 +226,9 @@ work:
     custom:
       highlights:
         - summary: |-
-            **Built a lightweight website deployment system for the marketing team** using Contentful, terraform and AWS lambda functions.
+            **Enabled the marketing team to publish website changes directly from Contentful** by building a serverless publishing pipeline on AWS.
+            Routed Contentful webhooks through API Gateway and Kinesis to preserve the order of edits. An AWS Lambda function generated HTML and published it to S3, which served the website.
+            Provisioned the infrastructure with Terraform.
           keywords: [platform-engineering]
         - summary: |-
             **Cut Node.js end-to-end test runtime from several minutes to several seconds** by moving database migrations from before every test to suite startup.
@@ -449,6 +456,12 @@ skills:
   - name: gRPC
     custom:
       group: Backend engineering
+  - name: RabbitMQ
+    custom:
+      group: Backend engineering
+  - name: pg-boss
+    custom:
+      group: Backend engineering
   - name: React
     custom:
       group: Frontend engineering
@@ -584,6 +597,9 @@ skills:
   - name: GitLab CI
     custom:
       group: Developer productivity
+  - name: Jenkins
+    custom:
+      group: Developer productivity
   - name: build tooling
     custom:
       group: Developer productivity
@@ -713,6 +729,7 @@ projects:
           keywords: [people-management, leadership]
 
   - name: Babysitter
+    url: https://github.com/stalniy/babysitter
     startDate: "2020"
     roles: [Author]
     type: chatbot
@@ -722,7 +739,8 @@ projects:
         - summary: |-
             **Gave my family a shared sleep log at no cost** by building a Telegram bot on the AWS Free Tier.
             My wife, my daughter's grandmother, and I could each record when my daughter woke up or fell asleep with one tap.
-            We used daily and monthly summaries alongside reference sleep patterns to decide when to put her to bed and how long to let her sleep.
+            The bot stored sleep and wake events in DynamoDB and generated daily and monthly summaries.
+            We compared those summaries with reference sleep patterns to decide when to put her to bed and how long to let her sleep.
           keywords: [product-engineering]
     keywords: ["@personal"]
 
