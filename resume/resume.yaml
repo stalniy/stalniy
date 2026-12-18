@@ -19,7 +19,7 @@ basics:
     countryCode: PL
     city: Kraków
   summary: |-
-    Staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people while remaining hands-on.
+    I'm a staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people while remaining hands-on.
 
     I specialize in **product and platform engineering**, taking ownership from discovery and architecture through implementation, production rollout, and monitoring.
     My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
@@ -49,7 +49,7 @@ work:
         - summary: |-
             **Reduced production error alerts by 75%** by identifying a transaction issue that could leave customers charged without receiving service,
             coordinating the blockchain change with the VP of Engineering, and implementing and deploying unordered transactions in Akash Console.
-          keywords: [distributed-systems, leadership]
+          keywords: [distributed-systems, leadership, troubleshooting]
         - summary: |-
             **Prevented failed blockchain transactions from leaving stale deployment records in Akash Console.**
             Claude recommended a periodic cleanup job, but our prototype had to revisit a growing table because deployment settings did not record whether creation succeeded on-chain.
@@ -105,7 +105,7 @@ work:
         - summary: |-
             **Diagnosed and fixed intermittent Akash Console API high latency** that pushed response times to 7-10 seconds and sometimes caused Kubernetes to restart containers after health-check timeouts.
             Reproduced the issue locally with API load testing and event-loop delay tracing, then verified that affected requests responded in a few milliseconds in production.
-          keywords: [product-engineering]
+          keywords: [product-engineering, troubleshooting]
         - summary: |-
             **Reduced the risk of post-deployment failures** caused by differences between the Akash Chain SDK's Go and TypeScript implementations by adding cross-language compatibility tests that checked TypeScript behavior against expected outputs from the Go test suite.
           keywords: [platform-engineering, distributed-systems]
@@ -138,6 +138,12 @@ work:
             **Improved page load times and reliability** by migrating legacy Backbone functionality to Angular.
             Reconstructed undocumented behavior from the existing code, added unit tests for the Angular implementations, and rolled out changes behind feature flags while monitoring production.
           keywords: [product-engineering]
+        - summary: |-
+            **Identified a denial-of-service vulnerability** in the backend's file upload handler and explained backend team reasons behind and how to fix it.
+          keywords: [troubleshooting, security]
+        - summary: |-
+            **Identified multiple concurrency bugs in the backend** and led a meetup for PHP developers to explain how to prevent this.
+          keywords: [troubleshooting, leadership]
         - summary: |-
             **Decreased time to delivery for frontend changes** by introducing GitHub's merge queue for 20+ frontend developers.
             Eliminated the need to update PR branches manually after every change to `main`, helping increase frontend deployments from 10 to 30 per day.
