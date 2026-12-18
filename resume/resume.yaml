@@ -37,7 +37,7 @@ work:
     endDate: "2026-09"
     location: Remote
     description: |-
-      [Akash Console](https://github.com/akash-network/console) is the open-source dashboard developers use to deploy and manage workloads on a decentralised cloud compute marketplace.
+      [Akash Console](https://github.com/akash-network/console) is the open-source SaaS platform developers use to deploy and manage workloads on a decentralised cloud compute marketplace.
     summary: |
       Shared ownership of Akash Console services in a three-developer team, taking features from discovery and technical design through implementation, testing, production rollout, monitoring, and on-call support.
       Served as primary owner of provider-inventory, provider-proxy services and the TypeScript blockchain SDK.
