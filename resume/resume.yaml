@@ -411,6 +411,9 @@ skills:
   - name: JavaScript
     custom:
       group: Programming languages
+  - name: Bash
+    custom:
+      group: Programming languages
   - name: PHP
     custom:
       group: Programming languages
@@ -421,9 +424,6 @@ skills:
     custom:
       group: Programming languages
   - name: C#
-    custom:
-      group: Programming languages
-  - name: Bash
     custom:
       group: Programming languages
   - name: Distributed systems
