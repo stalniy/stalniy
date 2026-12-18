@@ -15,7 +15,7 @@ npm ci
 | `RESUME_KEYWORDS` | Pipe-separated keyword expressions | Unset (no keyword filtering) | Selects work and projects by keyword. A `:N` or `;N` suffix limits matching highlights per entry to `N`; `!keyword` excludes matching entries and highlights. Spaces and underscores in keywords are treated like hyphens. |
 | `RESUME_INCLUDE_PROJECTS` | `true`, `false`, or a non-negative integer | `true` | Includes all projects, omits them, or keeps at most the specified number after keyword filtering. |
 | `RESUME_HIDE_EMAIL` | `true` or any other value | Unset (email shown) | `true` removes the email address from HTML, Markdown, JSON, and the PDF generated from JSON. |
-| `EXCLUDE_NETWORK_PROFILES` | Space-separated profile names, such as `masterCV Medium` | Unset (all profiles shown) | Omits those links from the HTML and PDF header. It does not remove profiles from Markdown or JSON. Names must match the `network` values in `resume.yaml`. |
+| `EXCLUDE_NETWORK_PROFILES` | Space-separated profile names, such as `masterCV Medium` | Unset (all profiles shown) | Omits those links from the HTML and PDF header. Excluding `masterCV` also hides the complete career history link after Experience. It does not remove profiles from Markdown or JSON. Names must match the `network` values in `resume.yaml`. |
 
 The publish workflow sets `RESUME_HIDE_EMAIL=true` and `EXCLUDE_NETWORK_PROFILES=masterCV` for the public site. Set variables on a local command to make a different version.
 

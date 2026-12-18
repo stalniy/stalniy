@@ -114,14 +114,46 @@ test('limits highlights per keyword within each entry and leaves unnumbered keyw
   assert.deepEqual(unlimited.work[0].custom.highlights, highlights.slice(0, 2));
 });
 
-test('a highlight selected by either keyword appears once, in source order', () => {
+test('orders work and project highlights by keyword, preserving source order within each keyword', () => {
+  const highlights = [
+    { summary: 'Security', keywords: ['security'] },
+    { summary: 'Agentic', keywords: ['agentic-engineering'] },
+    { summary: 'Platform first', keywords: ['Platform Engineering'] },
+    { summary: 'Troubleshooting first', keywords: ['troubleshooting'] },
+    { summary: 'Unrelated', keywords: ['leadership'] },
+    { summary: 'Troubleshooting second', keywords: ['troubleshooting'] },
+    { summary: 'Platform second', keywords: ['platform-engineering'] }
+  ];
+  const source = { basics: {},
+    work: [{ name: 'Role', custom: { highlights } }],
+    projects: [{ name: 'Project', custom: { highlights: structuredClone(highlights) } }]
+  };
+  const original = structuredClone(source);
+  const filtered = filterResume(source,
+    parseKeywords('troubleshooting|platform engineering|security|agentic engineering'));
+  const expected = ['Troubleshooting first', 'Troubleshooting second',
+    'Platform first', 'Platform second', 'Security', 'Agentic'];
+  for (const item of [filtered.work[0], filtered.projects[0]]) {
+    assert.deepEqual(item.custom.highlights.map(highlight => highlight.summary), expected);
+  }
+  const markdown = renderMarkdown(filtered);
+  for (let index = 1; index < expected.length; index++) {
+    assert.ok(markdown.indexOf(expected[index - 1]) < markdown.indexOf(expected[index]));
+  }
+  assert.deepEqual(source, original);
+});
+
+test('a shared highlight appears once at its first selected keyword and counts toward each keyword limit', () => {
   const source = { work: [{ name: 'Example', custom: { highlights: [
     { summary: 'both', keywords: ['platform-engineering', 'leadership'] },
     { summary: 'platform', keywords: ['platform-engineering'] },
     { summary: 'leadership', keywords: ['leadership'] }
   ] } }] };
-  const filtered = filterResume(source, parseKeywords('platform engineering:1|leadership:2'));
-  assert.deepEqual(filtered.work[0].custom.highlights.map(highlight => highlight.summary), ['both', 'leadership']);
+  const filtered = filterResume(source, parseKeywords('leadership:2|platform engineering:2'));
+  assert.deepEqual(filtered.work[0].custom.highlights.map(highlight => highlight.summary),
+    ['both', 'leadership', 'platform']);
+  const limited = filterResume(source, parseKeywords('leadership:1|platform engineering:1'));
+  assert.deepEqual(limited.work[0].custom.highlights.map(highlight => highlight.summary), ['both']);
 });
 
 test('entry-level keywords also honor a highlight limit', () => {

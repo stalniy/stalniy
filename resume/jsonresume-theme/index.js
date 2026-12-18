@@ -333,6 +333,9 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
     certificates = [], interests = [], volunteer = [], awards = [], publications = [], references = [] } = resume;
   const skillNames = new Map(skills.filter(skill => skill.id).map(skill => [skill.id, skill.name]));
   skillNames.set('ts-js', 'TypeScript, Node.js')
+  const masterCV = basics.profiles?.find(profile => profile.network === 'masterCV');
+  const fullCareerLink = masterCV?.url && !process.env.EXCLUDE_NETWORK_PROFILES?.split(' ').includes('masterCV')
+    ? '<article>' + link('Earlier roles and complete career history →', masterCV.url) + '</article>' : '';
   const sections = [
     section('Summary', prose(basics.summary), 'summary'),
     section('Experience', work.map(w => entry(
@@ -342,7 +345,9 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
       scope(w, skillNames) +
       (w.highlights?.some(Boolean) ? '<h5>Achievements</h5>' + highlights(w, interactive) : ''), w.custom?.focusTopics,
       interactive ? w.custom?.filterKeywords || [] : undefined, w.custom?.filterOwnKeywords),
-    ).join('') + (interactive && work.length ? '<p class="filter-empty" hidden>No experience matches these keywords.</p>' : ''),
+    ).join('') +
+      (work.length ? fullCareerLink : '') +
+      (interactive && work.length ? '<p class="filter-empty" hidden>No experience matches these keywords.</p>' : ''),
     interactive ? 'experience filter-section' : 'experience'),
     section('Projects I\'m proud of', projects.map(p => entry(
       link(p.name, p.url),

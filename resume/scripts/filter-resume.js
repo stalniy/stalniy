@@ -64,7 +64,7 @@ function filterResume(rawResume, keywords, { includeProjects = true, hideEmail =
       });
     }
     return { ...item, custom: { ...item.custom,
-      highlights: highlights.filter((_, index) => included.has(index)) } };
+      highlights: [...included].map(index => highlights[index]) } };
   };
   const newestFirst = (a, b) => (b.startDate || '').localeCompare(a.startDate || '') ||
     (b.endDate || '').localeCompare(a.endDate || '');
