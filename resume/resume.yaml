@@ -364,7 +364,6 @@ work:
       highlights:
         - summary: |-
             **Made it easier for merchants to import product catalogs from CSV files** by implementing a simpler version of Import/Export functionality.
-          keywords: [product-engineering]
     skills: [PHP, MySQL, JavaScript]
 
   - name: SiOPT
@@ -372,11 +371,9 @@ work:
     position: Web developer
     startDate: "2008-09"
     endDate: "2010-09"
-    description: Website development
     summary: |-
       Website and platform development. Built a high-traffic web application from scratch using Symfony, MySQL, and Redis.
     skills: [PHP, MySQL, JavaScript, Symfony 1.4]
-    keywords: [product-engineering]
 
 education:
   - institution: International Management Academy
