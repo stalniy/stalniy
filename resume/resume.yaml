@@ -14,16 +14,16 @@ basics:
       url: https://medium.com/@sstotskyi
       username: sstotskyi
     - network: masterCV
-      url: https://sstotskyi.dev
+      url: https://sstotskyi.dev/
   location:
     countryCode: PL
     city: Kraków
   summary: |-
     I'm a staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people while remaining hands-on.
 
-    I specialize in **product and platform engineering**, taking ownership from discovery and architecture through implementation, production rollout, and monitoring.
+    I specialize in **product and platform engineering**, taking ownership from prototyping, architecture and implementation to production rollout, monitoring and incidents handling.
     My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
-    I've worked directly with customers at established enterprises and on freelance projects to clarify their needs, prototype solutions, and shape the final product.
+    I've worked directly with customers at established enterprises and on freelance projects from clarifying their needs, prototyping solutions, suggesting architectures to production rollout, monitoring and incidents handling.
 
     I use **AI agents** daily, developing custom skills, workflows, and deterministic verification mechanisms to accelerate delivery without compromising software quality.
 
@@ -652,6 +652,12 @@ projects:
     custom:
       label: Spec-Driven Development
       highlights:
+        - summary: |-
+            **Built an interactive specification-review application** that makes AI-proposed engineering decisions explicit, traceable, and revisable.
+            Routine decisions default to reviewable recommendations, consequential decisions await human review, and changes trigger re-evaluation of the decision tree.
+          keywords: [platform-engineering, agentic-engineering]
+        - summary: |-
+            **Developed isolation practices for autonomous coding agents**, using GitHub Codespaces and VS Code Dev Containers and separating agent execution from authenticated operations controlled by an external orchestrator.
         - summary: |-
             **Created open-source AI agent skills** that guide coding agents through specification reviews, architectural risk assessment, and clarification of ambiguous requirements before implementation.
           keywords: [platform-engineering, agentic-engineering]
