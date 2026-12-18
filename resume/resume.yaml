@@ -441,18 +441,6 @@ skills:
   - name: Node.js
     custom:
       group: Backend engineering
-  - name: Hono
-    custom:
-      group: Backend engineering
-  - name: NestJS
-    custom:
-      group: Backend engineering
-  - name: Fastify
-    custom:
-      group: Backend engineering
-  - name: Express
-    custom:
-      group: Backend engineering
   - name: REST
     custom:
       group: Backend engineering
@@ -468,12 +456,18 @@ skills:
   - name: pg-boss
     custom:
       group: Backend engineering
-  - name: React
+  - name: Hono
     custom:
-      group: Frontend engineering
-  - name: Next.js
+      group: Backend engineering
+  - name: NestJS
     custom:
-      group: Frontend engineering
+      group: Backend engineering
+  - name: Fastify
+    custom:
+      group: Backend engineering
+  - name: Express
+    custom:
+      group: Backend engineering
   - name: Angular
     custom:
       group: Frontend engineering
@@ -481,6 +475,12 @@ skills:
     custom:
       group: Frontend engineering
   - name: Lit
+    custom:
+      group: Frontend engineering
+  - name: React
+    custom:
+      group: Frontend engineering
+  - name: Next.js
     custom:
       group: Frontend engineering
   - name: PostgreSQL
@@ -546,9 +546,6 @@ skills:
   - name: Prometheus
     custom:
       group: Observability
-  - name: Automated testing
-    custom:
-      group: Quality engineering
   - name: Playwright
     custom:
       group: Quality engineering
