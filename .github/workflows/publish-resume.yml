@@ -40,6 +40,7 @@ jobs:
           cp resume.html site/v26101.html # cameron
           cp resume.html site/v26121.html # supabase
           cp resume.html site/v26161.html # supabase Software Engineer - AI Tooling
+          cp resume.html site/v26181.html # Netflix
           cp resume.md site/resume.md
           cp 404.html site/404.html
           cp robots.txt site/robots.txt
