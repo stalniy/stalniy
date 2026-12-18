@@ -25,6 +25,7 @@
   },
   "homepage": "https://github.com/stalniy/stalniy#readme",
   "devDependencies": {
+    "puppeteer-core": "^26.1.0",
     "wrangler": "^4.166.0"
   }
 }

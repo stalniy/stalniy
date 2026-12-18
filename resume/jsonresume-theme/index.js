@@ -328,13 +328,14 @@ function scope(work, skillNames) {
     (skills ? '<span class="work-skills">' + skills + '</span>' : '') + '</div>' + prose(summary);
 }
 
-function render(resume, { interactive = false, keywords = [], matchPrompt = '', methodologyUrl = '' } = {}) {
+function render(resume, { interactive = false, keywords = [], matchPrompt = '', methodologyUrl = '',
+  includeFullCareerLink = false } = {}) {
   const { basics = {}, skills = [], languages = [], projects = [], work = [], education = [],
     certificates = [], interests = [], volunteer = [], awards = [], publications = [], references = [] } = resume;
   const skillNames = new Map(skills.filter(skill => skill.id).map(skill => [skill.id, skill.name]));
   skillNames.set('ts-js', 'TypeScript, Node.js')
   const masterCV = basics.profiles?.find(profile => profile.network === 'masterCV');
-  const fullCareerLink = masterCV?.url && !process.env.EXCLUDE_NETWORK_PROFILES?.split(' ').includes('masterCV')
+  const fullCareerLink = includeFullCareerLink && masterCV?.url && !process.env.EXCLUDE_NETWORK_PROFILES?.split(' ').includes('masterCV')
     ? '<article>' + link('Earlier roles and complete career history →', masterCV.url) + '</article>' : '';
   const sections = [
     section('Summary', prose(basics.summary), 'summary'),
@@ -351,7 +352,6 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
     interactive ? 'experience filter-section' : 'experience'),
     section('Projects I\'m proud of', projects.map(p => entry(
       link(p.name, p.url),
-      // resume-cli aliases summary and description before calling the theme.
       [inline(p.custom?.label || (p.description?.trim() !== p.summary?.trim() && p.description?.trim()) || p.type), p.startDate],
       prose(p.summary) + highlights(p, interactive), p.custom?.focusTopics,
       interactive ? p.custom?.filterKeywords || [] : undefined, p.custom?.filterOwnKeywords
@@ -383,10 +383,4 @@ function render(resume, { interactive = false, keywords = [], matchPrompt = '', 
   </body></html>`;
 }
 
-const pdfRenderOptions = {
-  format: 'A4',
-  preferCSSPageSize: true,
-  mediaType: 'print'
-};
-
-export { render, pdfRenderOptions };
+export { render };

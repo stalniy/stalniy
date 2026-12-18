@@ -1,20 +1,25 @@
-import fs from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { access } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer-core';
 
-const env = { ...process.env };
+const html = new URL('../resume.html', import.meta.url);
+const pdf = fileURLToPath(new URL('../resume.pdf', import.meta.url));
+await access(html);
 
-if (!env.PUPPETEER_EXECUTABLE_PATH && process.platform === 'darwin') {
-  const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  if (fs.existsSync(chrome)) env.PUPPETEER_EXECUTABLE_PATH = chrome;
-}
+const browser = await puppeteer.launch({
+  ...(process.env.PUPPETEER_EXECUTABLE_PATH
+    ? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH }
+    : { channel: 'chrome' }),
+  args: process.env.RESUME_PUPPETEER_NO_SANDBOX ? ['--no-sandbox'] : []
+});
 
-const result = spawnSync('resume', [
-  'export', 'resume.pdf', '--resume', 'resume.json', '--theme', './jsonresume-theme'
-], { env, stdio: 'inherit' });
-
-if (result.error) {
-  console.error(result.error.message);
-  process.exitCode = 1;
-} else {
-  process.exitCode = result.status ?? 1;
+try {
+  const page = await browser.newPage();
+  await page.setJavaScriptEnabled(false);
+  await page.emulateMediaType('print');
+  await page.goto(html.href, { waitUntil: 'load' });
+  await page.pdf({ path: pdf, format: 'A4', preferCSSPageSize: true, printBackground: true });
+  console.log(`PDF written to ${pdf}`);
+} finally {
+  await browser.close();
 }

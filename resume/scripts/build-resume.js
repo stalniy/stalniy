@@ -12,7 +12,8 @@ const source = yaml.load(fs.readFileSync(path.join(root, 'resume.yaml'), 'utf8')
 if (!source || typeof source !== 'object' || Array.isArray(source)) {
   throw new Error('resume.yaml must contain a resume object');
 }
-const resume = filterResume(source, parseKeywords(process.env.RESUME_KEYWORDS), {
+const keywordFilters = parseKeywords(process.env.RESUME_KEYWORDS);
+const resume = filterResume(source, keywordFilters, {
   includeProjects: parseIncludeProjects(process.env.RESUME_INCLUDE_PROJECTS),
   hideEmail: process.env.RESUME_HIDE_EMAIL === 'true'
 });
@@ -54,6 +55,7 @@ async function buildHtml() {
   }
   fs.writeFileSync(path.join(root, 'resume.html'), render(resume, {
     interactive: true,
+    includeFullCareerLink: keywordFilters.length > 0,
     matchPrompt: generatePrompt(methodology, resumeMarkdown),
     methodologyUrl: METHODOLOGY_URL,
     keywords: [...keywordLabels].sort((a, b) =>

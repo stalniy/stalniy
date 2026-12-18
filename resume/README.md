@@ -14,10 +14,10 @@ npm ci
 | --- | --- | --- | --- |
 | `RESUME_KEYWORDS` | Pipe-separated keyword expressions | Unset (no keyword filtering) | Selects work and projects by keyword. A `:N` or `;N` suffix limits matching highlights per entry to `N`; `!keyword` excludes matching entries and highlights. Spaces and underscores in keywords are treated like hyphens. |
 | `RESUME_INCLUDE_PROJECTS` | `true`, `false`, or a non-negative integer | `true` | Includes all projects, omits them, or keeps at most the specified number after keyword filtering. |
-| `RESUME_HIDE_EMAIL` | `true` or any other value | Unset (email shown) | `true` removes the email address from HTML, Markdown, JSON, and the PDF generated from JSON. |
+| `RESUME_HIDE_EMAIL` | `true` or any other value | Unset (email shown) | `true` removes the email address from HTML, Markdown, JSON, and PDF. |
 | `EXCLUDE_NETWORK_PROFILES` | Space-separated profile names, such as `masterCV Medium` | Unset (all profiles shown) | Omits those links from the HTML and PDF header. Excluding `masterCV` also hides the complete career history link after Experience. It does not remove profiles from Markdown or JSON. Names must match the `network` values in `resume.yaml`. |
 
-The publish workflow sets `RESUME_HIDE_EMAIL=true` and `EXCLUDE_NETWORK_PROFILES=masterCV` for the public site. Set variables on a local command to make a different version.
+The publish workflow sets `RESUME_HIDE_EMAIL=true` and `EXCLUDE_NETWORK_PROFILES=masterCV` for the public site. Set variables on a local command to make a different version. The complete career history link after Experience is shown only when `RESUME_KEYWORDS` applies a keyword filter and `masterCV` is not excluded.
 
 ### Keyword tags and exclusions
 
@@ -42,15 +42,14 @@ RESUME_HIDE_EMAIL=false npm run build:resume
 
 Open `resume.html`. This command also updates `resume.md` and `resume.json` with the email from `resume.yaml`.
 
-**PDF:** Install the JSON Resume CLI once, then run the render script:
+**PDF:** Run the render script with Google Chrome installed:
 
 ```sh
-npm install --global resume-cli
 RESUME_HIDE_EMAIL=false npm run render
 ```
 
-The result is `resume.pdf`. `npm run render` first rebuilds `resume.json` and then exports it through the local theme, so the email appears in the PDF too.
-On macOS, the render script uses Chrome from `/Applications/Google Chrome.app` when it is installed. To use another Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable path.
+The result is `resume.pdf`. `npm run render` first runs `build:resume`, then prints the generated `resume.html` using headless Chrome and its print styles. Text remains selectable and links remain clickable. JavaScript is disabled during printing.
+The render script uses the installed Google Chrome. To use another Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable path. In environments that require Chrome's sandbox to be disabled, set `RESUME_PUPPETEER_NO_SANDBOX=1`.
 
 For a tailored version, prefix either command with filters, for example:
 
