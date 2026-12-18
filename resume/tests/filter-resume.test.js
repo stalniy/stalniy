@@ -1,12 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import yaml from 'js-yaml';
 import { filterResume, parseKeywords, parseIncludeProjects } from '../scripts/filter-resume.js';
 import { renderMarkdown } from '../scripts/render-markdown.js';
 import { render } from '../jsonresume-theme/index.js';
-
-const source = yaml.load(readFileSync(new URL('../resume.yaml', import.meta.url), 'utf8'));
 
 test('parses pipe-separated categories in either display or slug form', () => {
   assert.deepEqual(parseKeywords(' Security | platform-engineering | security | people management '),
@@ -28,73 +24,110 @@ test('parses pipe-separated categories in either display or slug form', () => {
   assert.throws(() => parseKeywords('!'), /Invalid resume keyword filter/);
 });
 
-test('keeps the four most recent relevant experiences and matching highlights', () => {
+test('keeps the four most recent relevant experiences and matching highlights without changing the source', () => {
+  const source = { work: [
+    { name: 'Oldest', startDate: '2020', keywords: ['platform-engineering'] },
+    { name: 'Third', startDate: '2023', keywords: ['platform-engineering'] },
+    { name: 'Newest', startDate: '2025', custom: { highlights: [
+      { summary: 'Built a platform', keywords: ['Platform Engineering'] },
+      { summary: 'Managed a team', keywords: ['leadership'] }
+    ] } },
+    { name: 'Unrelated', startDate: '2026', keywords: ['security'] },
+    { name: 'Fourth', startDate: '2022', keywords: ['platform-engineering'] },
+    { name: 'Second', startDate: '2024', keywords: ['platform-engineering'] }
+  ] };
+  const original = structuredClone(source);
   const filtered = filterResume(source, parseKeywords('platform engineering'));
-  assert.equal(filtered.work.length, 4);
-  assert.deepEqual(filtered.work.map(item => item.name),
-    ['Overclock Labs', 'Printify Inc.', 'First Asset HR', 'Namecheap Inc']);
-  assert.ok(filtered.work[0].custom.highlights.every(highlight =>
-    highlight.keywords.includes('platform-engineering')));
-  assert.equal(source.work[0].custom.highlights.length, 15);
+  assert.deepEqual(filtered.work.map(item => item.name), ['Newest', 'Second', 'Third', 'Fourth']);
+  assert.deepEqual(filtered.work[0].custom.highlights,
+    [{ summary: 'Built a platform', keywords: ['Platform Engineering'] }]);
+  assert.deepEqual(source, original);
 });
 
 test('multiple categories match by union; unrelated projects disappear from every output', () => {
+  const source = { basics: {}, work: [
+    { name: 'Security role', keywords: ['security'] },
+    { name: 'Management role', custom: { highlights: [
+      { summary: 'Led a team', keywords: ['people-management'] }
+    ] } },
+    { name: 'Unrelated role', keywords: ['platform-engineering'] }
+  ], projects: [
+    { name: 'Security project', keywords: ['security'] },
+    { name: 'Management project', keywords: ['people-management'] },
+    { name: 'Unrelated project', keywords: ['platform-engineering'] }
+  ] };
   const filtered = filterResume(source, parseKeywords('security|people management'));
-  assert.deepEqual(filtered.work.map(item => item.name),
-    ['Overclock Labs', 'Infozahyst', 'Namecheap Inc', 'Ciklum (outstaff)']);
-  assert.deepEqual(filtered.projects.map(item => item.name), ['CASL and UCAST', 'YouCan', '0 Step checkout']);
-  const markdown = renderMarkdown(filtered);
-  const html = render(filtered);
-  assert.ok(markdown.includes('### CASL and UCAST'));
-  assert.ok(!markdown.includes('### AI skills'));
-  assert.ok(!html.includes('Real-time Video Player for Dahua'));
+  assert.deepEqual(filtered.work.map(item => item.name), ['Security role', 'Management role']);
+  assert.deepEqual(filtered.projects.map(item => item.name), ['Security project', 'Management project']);
+  for (const output of [renderMarkdown(filtered), render(filtered), JSON.stringify(filtered)]) {
+    assert.ok(output.includes('Security project'));
+    assert.ok(output.includes('Management project'));
+    assert.ok(!output.includes('Unrelated project'));
+  }
 });
 
 test('omits the projects section when the selected category has no matching projects', () => {
+  const source = { basics: {}, projects: [{ name: 'Example', keywords: ['security'] }] };
   const filtered = filterResume(source, parseKeywords('distributed systems'));
   assert.deepEqual(filtered.projects, []);
   assert.ok(!renderMarkdown(filtered).includes('## Projects'));
   assert.ok(!render(filtered, { interactive: true }).includes("Projects I'm proud of"));
 });
 
-test('leadership and people management each select the YouCan technical delivery highlight', () => {
+test('each keyword on a project highlight can select that project and highlight', () => {
+  const highlight = { summary: 'Delivered a project', keywords: ['leadership', 'people-management'] };
+  const source = { projects: [{ name: 'Example', custom: { highlights: [
+    highlight,
+    { summary: 'Built a platform', keywords: ['platform-engineering'] }
+  ] } }] };
   for (const keyword of ['leadership', 'people management']) {
     const filtered = filterResume(source, parseKeywords(keyword));
-    const youCan = filtered.projects.find(project => project.name === 'YouCan');
-    assert.ok(youCan, keyword);
-    assert.equal(youCan.custom.highlights.length, 1, keyword);
-    assert.match(youCan.custom.highlights[0].summary, /Owned technical delivery/, keyword);
+    assert.deepEqual(filtered.projects.map(project => project.name), ['Example'], keyword);
+    assert.deepEqual(filtered.projects[0].custom.highlights, [highlight], keyword);
   }
 });
 
-test('agentic engineering includes the AI skills project', () => {
-  const filtered = filterResume(source, parseKeywords('agentic engineering'));
-  assert.ok(filtered.projects.some(item => item.name === 'AI skills'));
+test('entry-level project keywords select projects without highlights', () => {
+  const project = { name: 'Example', keywords: ['agentic-engineering'] };
+  const source = { projects: [project, { name: 'Unrelated', keywords: ['security'] }] };
+  assert.deepEqual(filterResume(source, parseKeywords('agentic engineering')).projects, [project]);
 });
 
 test('limits highlights per keyword within each entry and leaves unnumbered keywords unrestricted', () => {
+  const highlights = [
+    { summary: 'Platform first', keywords: ['platform-engineering'] },
+    { summary: 'Platform second', keywords: ['platform-engineering'] },
+    { summary: 'Leadership first', keywords: ['leadership'] },
+    { summary: 'Leadership second', keywords: ['leadership'] },
+    { summary: 'Leadership third', keywords: ['leadership'] }
+  ];
+  const source = { work: [
+    { name: 'First role', custom: { highlights } },
+    { name: 'Second role', custom: { highlights: structuredClone(highlights) } }
+  ] };
   const filtered = filterResume(source, parseKeywords('platform engineering:1|leadership:2'));
-  const overclock = filtered.work.find(item => item.name === 'Overclock Labs');
-  assert.deepEqual(overclock.custom.highlights.map(highlight => highlight.summary),
-    [source.work[0].custom.highlights[0].summary, source.work[0].custom.highlights[3].summary]);
+  for (const item of filtered.work) {
+    assert.deepEqual(item.custom.highlights.map(highlight => highlight.summary),
+      ['Platform first', 'Leadership first', 'Leadership second']);
+  }
   const unlimited = filterResume(source, parseKeywords('platform engineering'));
-  assert.ok(unlimited.work[0].custom.highlights.length > overclock.custom.highlights.length);
+  assert.deepEqual(unlimited.work[0].custom.highlights, highlights.slice(0, 2));
 });
 
 test('a highlight selected by either keyword appears once, in source order', () => {
-  const sample = { work: [{ name: 'Example', startDate: '2026', custom: { highlights: [
+  const source = { work: [{ name: 'Example', custom: { highlights: [
     { summary: 'both', keywords: ['platform-engineering', 'leadership'] },
     { summary: 'platform', keywords: ['platform-engineering'] },
     { summary: 'leadership', keywords: ['leadership'] }
   ] } }] };
-  const filtered = filterResume(sample, parseKeywords('platform engineering:1|leadership:2'));
+  const filtered = filterResume(source, parseKeywords('platform engineering:1|leadership:2'));
   assert.deepEqual(filtered.work[0].custom.highlights.map(highlight => highlight.summary), ['both', 'leadership']);
 });
 
 test('entry-level keywords also honor a highlight limit', () => {
-  const sample = { work: [{ name: 'Example', startDate: '2026', keywords: ['leadership'],
+  const source = { work: [{ name: 'Example', keywords: ['leadership'],
     custom: { highlights: [{ summary: 'first' }, { summary: 'second' }] } }] };
-  assert.deepEqual(filterResume(sample, parseKeywords('leadership:1')).work[0].custom.highlights,
+  assert.deepEqual(filterResume(source, parseKeywords('leadership:1')).work[0].custom.highlights,
     [{ summary: 'first' }]);
 });
 
@@ -110,8 +143,9 @@ test('project inclusion accepts true, false, or a maximum count', () => {
 });
 
 test('hiding email removes it from every resume format without changing the source', () => {
+  const source = { basics: { name: 'Example', email: 'example@example.com' } };
   const filtered = filterResume(source, [], { hideEmail: true });
-  assert.ok(source.basics.email);
+  assert.equal(source.basics.email, 'example@example.com');
   assert.ok(!Object.hasOwn(filtered.basics, 'email'));
   assert.ok(!renderMarkdown(filtered).includes(source.basics.email));
   assert.ok(!render(filtered, { interactive: true }).includes(source.basics.email));
@@ -119,50 +153,74 @@ test('hiding email removes it from every resume format without changing the sour
 });
 
 test('excluding projects works with and without keyword filters in every output', () => {
+  const source = { basics: {}, projects: [
+    { name: 'Security project', keywords: ['security'] },
+    { name: 'Unrelated project', keywords: ['platform-engineering'] }
+  ] };
   for (const keywords of [[], parseKeywords('security|leadership:1')]) {
     const filtered = filterResume(source, keywords, { includeProjects: false });
     assert.deepEqual(filtered.projects, []);
     assert.ok(!renderMarkdown(filtered).includes('## Projects'));
     assert.ok(!render(filtered, { interactive: true }).includes("Projects I'm proud of"));
   }
-  assert.equal(filterResume(source, []).projects.length, source.projects.length);
-  assert.deepEqual(filterResume(source, parseKeywords('security')).projects.map(item => item.name),
-    ['CASL and UCAST', 'YouCan', '0 Step checkout']);
+  assert.deepEqual(filterResume(source, []).projects, source.projects);
+  assert.deepEqual(filterResume(source, parseKeywords('security')).projects, [source.projects[0]]);
 });
 
 test('numeric project limit applies after keyword matching', () => {
+  const source = { projects: [
+    { name: 'Unrelated', keywords: ['security'] },
+    { name: 'First match', keywords: ['platform-engineering'] },
+    { name: 'Second match', keywords: ['product-engineering'] },
+    { name: 'Third match', keywords: ['platform-engineering'] }
+  ] };
   const keywords = parseKeywords('platform engineering|product engineering');
-  const matches = filterResume(source, keywords).projects;
-  assert.ok(matches.length > 2);
+  assert.deepEqual(filterResume(source, keywords).projects, source.projects.slice(1));
   assert.deepEqual(filterResume(source, keywords, { includeProjects: 2 }).projects,
-    matches.slice(0, 2));
+    source.projects.slice(1, 3));
   assert.deepEqual(filterResume(source, [], { includeProjects: 2 }).projects,
     source.projects.slice(0, 2));
   assert.deepEqual(filterResume(source, keywords, { includeProjects: 0 }).projects, []);
 });
 
 test('exclusion removes tagged projects before the project limit is applied', () => {
+  const source = { basics: {}, projects: [
+    { name: 'Personal project', keywords: ['product-engineering', '@personal'] },
+    { name: 'First professional project', keywords: ['product-engineering'] },
+    { name: 'Second professional project', keywords: ['product-engineering'] },
+    { name: 'Third professional project', keywords: ['product-engineering'] }
+  ] };
   const keywords = parseKeywords('product engineering|!@personal');
   const filtered = filterResume(source, keywords, { includeProjects: 2 });
-  assert.deepEqual(filtered.projects.map(project => project.name), ['YouCan', 'GoUpBoard']);
-  assert.ok(!renderMarkdown(filtered).includes('### Babysitter'));
-  assert.ok(!render(filtered).includes('Real-time Video Player for Dahua'));
+  assert.deepEqual(filtered.projects, source.projects.slice(1, 3));
+  assert.ok(!renderMarkdown(filtered).includes('Personal project'));
+  assert.ok(!render(filtered).includes('Personal project'));
 });
 
 test('exclusion removes individual highlights and does not spend a highlight limit', () => {
-  const sample = { work: [{ name: 'Example', startDate: '2026', custom: { highlights: [
+  const source = { work: [{ name: 'Example', custom: { highlights: [
     { summary: 'personal first', keywords: ['leadership', 'personal'] },
     { summary: 'professional second', keywords: ['leadership'] },
     { summary: 'professional third', keywords: ['leadership'] }
   ] } }] };
-  const filtered = filterResume(sample, parseKeywords('leadership:1|!personal'));
+  const filtered = filterResume(source, parseKeywords('leadership:1|!personal'));
   assert.deepEqual(filtered.work[0].custom.highlights.map(highlight => highlight.summary),
     ['professional second']);
 });
 
-test('exclusion alone keeps untagged entries and drops tagged entries', () => {
+test('exclusion alone keeps untagged entries and drops tagged entries and highlights', () => {
+  const entries = [
+    { name: 'Untagged' },
+    { name: 'Personal', keywords: ['personal'] },
+    { name: 'Professional', keywords: ['security'], custom: { highlights: [
+      { summary: 'Personal highlight', keywords: ['personal'] },
+      { summary: 'Untagged highlight' }
+    ] } }
+  ];
+  const source = { work: structuredClone(entries), projects: structuredClone(entries) };
   const filtered = filterResume(source, parseKeywords('!personal'));
-  assert.ok(filtered.work.length <= 4);
-  assert.ok(filtered.projects.every(project => !(project.keywords || []).includes('personal')));
-  assert.ok(filtered.projects.some(project => project.name === 'CASL and UCAST'));
+  for (const items of [filtered.work, filtered.projects]) {
+    assert.deepEqual(items.map(item => item.name), ['Untagged', 'Professional']);
+    assert.deepEqual(items[1].custom.highlights, [{ summary: 'Untagged highlight' }]);
+  }
 });
