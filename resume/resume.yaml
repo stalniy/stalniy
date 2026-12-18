@@ -1,7 +1,7 @@
 $schema: "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json"
 basics:
   name: "Serhii Stotskyi"
-  email: "sergiy.stotskiy@gmail.com"
+  email: "sergii.stotskyi@gmail.com"
   label: "Staff / Senior Full-stack engineer • Product & Platform Engineering"
   profiles:
     - network: github
@@ -51,9 +51,9 @@ work:
             coordinating the blockchain change with the VP of Engineering, and implementing and deploying unordered transactions in Akash Console.
           keywords: [distributed-systems, leadership, troubleshooting]
         - summary: |-
-            **Prevented failed blockchain transactions from leaving stale deployment records in Akash Console.**
-            Claude recommended a periodic cleanup job, but our prototype had to revisit a growing table because deployment settings did not record whether creation succeeded on-chain.
-            I chose a transactional outbox so each new record and its pg-boss cleanup job committed together.
+            **Prevented stale deployment records after failed blockchain transactions** by critically evaluating an AI-proposed cleanup design.
+            Claude recommended a periodic cleanup job, but prototyping exposed repeated scans of a growing table because deployment settings did not record whether creation succeeded on-chain.
+            I chose a transactional outbox against Claude's recommendation, so each new record and its pg-boss cleanup job committed together.
             A successful broadcast canceled the job. After a failure or crash, the worker checked the chain before deleting the record, without waiting for a periodic scan.
           keywords: [distributed-systems, agentic-engineering]
         - summary: |-
@@ -82,7 +82,7 @@ work:
           keywords: [security, agentic-engineering]
         - summary: |-
             **Increased weekly deployments from 16 to 40** and reduced CI wait time by an estimated 2.6 hours per week by replacing Webpack with tsup, Jest with Vitest, and adding GitHub merge queue support.
-            Implemented the migration manually on the first app, then used AI to help spread it out over other apps.
+            Implemented the migration on the first application manually, then used AI assistance to apply it across additional applications.
           keywords: [platform-engineering, agentic-engineering]
         - summary: |-
             **Protected deployment secrets from provider impersonation** by implementing mTLS certificate validation in Akash Console's provider proxy.
