@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterResume, parseKeywords, parseIncludeProjects } from '../scripts/filter-resume.js';
+import { filterResume, parseKeywords, parseIncludeProjects, parseIncludeWorkSkills } from '../scripts/filter-resume.js';
 import { renderMarkdown } from '../scripts/render-markdown.js';
 import { render } from '../jsonresume-theme/index.js';
 
@@ -42,6 +42,63 @@ test('keeps the four most recent relevant experiences and matching highlights wi
   assert.deepEqual(filtered.work[0].custom.highlights,
     [{ summary: 'Built a platform', keywords: ['Platform Engineering'] }]);
   assert.deepEqual(source, original);
+});
+
+test('parses work skills as literal normalized labels', () => {
+  assert.deepEqual(parseIncludeWorkSkills(undefined), []);
+  assert.deepEqual(parseIncludeWorkSkills(' | '), []);
+  assert.deepEqual(parseIncludeWorkSkills(' GraphQL | C# | GitHub Actions | github_actions | PHP '),
+    ['graphql', 'c#', 'github-actions', 'php']);
+});
+
+test('skill inclusion adds older roles beyond four keyword matches and preserves highlight filtering', () => {
+  const source = { basics: {}, work: [
+    { name: 'Old PHP role', startDate: '2010', skills: ['PHP'], custom: { highlights: [
+      { summary: 'Built a product', keywords: ['product-engineering'] }
+    ] } },
+    { name: 'Old matching role', startDate: '2011', skills: ['GraphQL'], keywords: ['security'] },
+    ...['2022', '2023', '2024', '2025'].map(startDate => ({
+      name: `Security ${startDate}`, startDate, skills: ['GraphQL'], custom: { highlights: [
+        { summary: 'Security first', keywords: ['security'] },
+        { summary: 'Security second', keywords: ['security'] }
+      ] }
+    })),
+    { name: 'Excluded role', startDate: '2026', skills: ['PHP'], keywords: ['@personal'] },
+    { name: 'Unrelated role', startDate: '2026', skills: ['PHPUnit'] },
+    { name: 'No skills', startDate: '2026' }
+  ], projects: [{ name: 'Unrelated project', skills: ['PHP'], keywords: ['product-engineering'] }] };
+  const original = structuredClone(source);
+  const filtered = filterResume(source, parseKeywords('security:1|!@personal'), {
+    includeWorkSkills: parseIncludeWorkSkills(' php | graphql ')
+  });
+  assert.deepEqual(filtered.work.map(item => item.name),
+    ['Security 2025', 'Security 2024', 'Security 2023', 'Security 2022', 'Old matching role', 'Old PHP role']);
+  assert.deepEqual(filtered.work[0].custom.highlights,
+    [{ summary: 'Security first', keywords: ['security'] }]);
+  assert.deepEqual(filtered.work.at(-1).custom.highlights, []);
+  assert.deepEqual(filtered.projects, []);
+  for (const output of [renderMarkdown(filtered), render(filtered), JSON.stringify(filtered)]) {
+    assert.ok(output.includes('Old PHP role'));
+    assert.ok(!output.includes('Built a product'));
+    assert.ok(!output.includes('Excluded role'));
+  }
+  assert.deepEqual(source, original);
+});
+
+test('work skill inclusion leaves an unfiltered resume intact and respects exclusion-only filters', () => {
+  const source = { work: Array.from({ length: 6 }, (_, index) => ({
+    name: `Role ${index}`, startDate: `202${index}`, skills: ['GitHub Actions'],
+    keywords: index === 0 ? ['@personal'] : [], custom: { highlights: [
+      { summary: 'Private highlight', keywords: ['@personal'] },
+      { summary: 'Public highlight' }
+    ] }
+  })) };
+  const options = { includeWorkSkills: parseIncludeWorkSkills('github_actions') };
+  assert.deepEqual(filterResume(source, [], options), source);
+  const filtered = filterResume(source, parseKeywords('!@personal'), options);
+  assert.equal(filtered.work.length, 5);
+  assert.ok(filtered.work.every(item => item.name !== 'Role 0'));
+  assert.ok(filtered.work.every(item => item.custom.highlights.length === 1));
 });
 
 test('multiple categories match by union; unrelated projects disappear from every output', () => {

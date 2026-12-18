@@ -13,6 +13,7 @@ npm ci
 | Variable | Values | Default | Effect |
 | --- | --- | --- | --- |
 | `RESUME_KEYWORDS` | Pipe-separated keyword expressions | Unset (no keyword filtering) | Selects work and projects by keyword. A `:N` or `;N` suffix limits matching highlights per entry to `N`; `!keyword` excludes matching entries and highlights. Spaces and underscores in keywords are treated like hyphens. |
+| `RESUME_INCLUDE_WORK_SKILLS` | Pipe-separated skills, such as `GraphQL\|PHP` | Unset | Also includes work entries with any matching value in their `skills` list, even beyond the four keyword matches. Matching is exact, case-insensitive, and treats spaces and underscores like hyphens. Highlights still follow `RESUME_KEYWORDS`; explicit keyword exclusions take precedence. Has no effect without a keyword filter. |
 | `RESUME_INCLUDE_PROJECTS` | `true`, `false`, or a non-negative integer | `true` | Includes all projects, omits them, or keeps at most the specified number after keyword filtering. |
 | `RESUME_HIDE_EMAIL` | `true` or any other value | Unset (email shown) | `true` removes the email address from HTML, Markdown, JSON, and PDF. |
 | `EXCLUDE_NETWORK_PROFILES` | Space-separated profile names, such as `masterCV Medium` | Unset (all profiles shown) | Omits those links from the HTML and PDF header. Excluding `masterCV` also hides the complete career history link after Experience. It does not remove profiles from Markdown or JSON. Names must match the `network` values in `resume.yaml`. |
@@ -30,7 +31,15 @@ RESUME_KEYWORDS='!@personal' npm run build:resume
 RESUME_KEYWORDS='product-engineering|!@personal' npm run render
 ```
 
-These commands omit projects tagged `@personal` from the generated resume. An excluded highlight is removed without using up a `:N` highlight limit. Once any keyword filter is set, the generated resume keeps at most four matching work entries.
+These commands omit projects tagged `@personal` from the generated resume. An excluded highlight is removed without using up a `:N` highlight limit. Once any keyword filter is set, the generated resume keeps the four most recent matching work entries, plus any additional entries selected by `RESUME_INCLUDE_WORK_SKILLS`.
+
+To also include roles using GraphQL or PHP, even when none of their highlights match:
+
+```sh
+RESUME_KEYWORDS='security|leadership:2' RESUME_INCLUDE_WORK_SKILLS='GraphQL|PHP' npm run build:resume
+```
+
+All included roles remain in chronological order, newest first. A role with no matching highlights keeps its role details and skills with an empty highlight list. Use the skill labels from each work entry in `resume.yaml` (for example, `ts-js`); skill aliases are not expanded.
 
 ## Generate a version with email
 

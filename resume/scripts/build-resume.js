@@ -4,7 +4,7 @@ import yaml from 'js-yaml';
 import { render } from '../jsonresume-theme/index.js';
 import { renderMarkdown } from './render-markdown.js';
 import { fetchSkill, preprocessSkill, generatePrompt, METHODOLOGY_URL } from './jd-match-prompt.js';
-import { normalize, parseKeywords, parseIncludeProjects, filterResume } from './filter-resume.js';
+import { normalize, parseKeywords, parseIncludeProjects, parseIncludeWorkSkills, filterResume } from './filter-resume.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const source = yaml.load(fs.readFileSync(path.join(root, 'resume.yaml'), 'utf8'));
@@ -15,6 +15,7 @@ if (!source || typeof source !== 'object' || Array.isArray(source)) {
 const keywordFilters = parseKeywords(process.env.RESUME_KEYWORDS);
 const resume = filterResume(source, keywordFilters, {
   includeProjects: parseIncludeProjects(process.env.RESUME_INCLUDE_PROJECTS),
+  includeWorkSkills: parseIncludeWorkSkills(process.env.RESUME_INCLUDE_WORK_SKILLS),
   hideEmail: process.env.RESUME_HIDE_EMAIL === 'true'
 });
 

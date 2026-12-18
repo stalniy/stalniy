@@ -29,7 +29,13 @@ function parseIncludeProjects(value) {
   throw new Error('RESUME_INCLUDE_PROJECTS must be "true", "false", or a non-negative integer.');
 }
 
-function filterResume(rawResume, keywords, { includeProjects = true, hideEmail = false } = {}) {
+function parseIncludeWorkSkills(value) {
+  return [...new Set((value || '').split('|').map(normalize).filter(Boolean))];
+}
+
+function filterResume(rawResume, keywords, {
+  includeProjects = true, hideEmail = false, includeWorkSkills = []
+} = {}) {
   let resume = rawResume;
   if (hideEmail) {
     resume = { ...resume, basics: { ...resume.basics } };
@@ -68,12 +74,20 @@ function filterResume(rawResume, keywords, { includeProjects = true, hideEmail =
   };
   const newestFirst = (a, b) => (b.startDate || '').localeCompare(a.startDate || '') ||
     (b.endDate || '').localeCompare(a.endDate || '');
+  const selectedSkills = new Set(includeWorkSkills.map(normalize));
+  const work = (resume.work || []).filter(relevant).sort(newestFirst).slice(0, 4);
+  const includedWork = new Set(work);
+  for (const item of resume.work || []) {
+    if (!matches(item.keywords, excluded) && matches(item.skills, selectedSkills)) {
+      includedWork.add(item);
+    }
+  }
 
   return {
     ...resume,
-    work: (resume.work || []).filter(relevant).sort(newestFirst).slice(0, 4).map(filterHighlights),
+    work: [...includedWork].sort(newestFirst).map(filterHighlights),
     projects: limitProjects((resume.projects || []).filter(relevant)).map(filterHighlights)
   };
 }
 
-export { normalize, parseKeywords, parseIncludeProjects, filterResume };
+export { normalize, parseKeywords, parseIncludeProjects, parseIncludeWorkSkills, filterResume };
