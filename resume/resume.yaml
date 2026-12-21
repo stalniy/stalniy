@@ -354,6 +354,13 @@ work:
             **Wrote a REST API specification to standardize data access** across endpoints.
             Defined how clients paginate results, select which fields to fetch, sort records, and expand related records.
           keywords: [platform-engineering]
+        - summary: |-
+            **Submitted 11 pull requests** to [Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/pulls?q=is%3Apr+author%3Astalniy) and [jquery.rest](https://github.com/jpillora/jquery.rest/pulls?q=is%3Apr+author%3Astalniy) from September through November 2013, including validation throttling and automatic cache clearing.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Helped shape a simpler** [Knockout.js component API design](https://github.com/knockout/knockout/issues/1290#issuecomment-33641080).
+            Worked with core contributors to [separate view model constructors from factories](https://github.com/knockout/knockout/issues/1290#issuecomment-33644097) so constructors could take just the component parameters.
+          keywords: [platform-engineering]
     skills: [JavaScript, Knockout.js, REST, Jasmine, Gitlab CI]
     keywords: [leadership]
 
@@ -376,13 +383,6 @@ work:
             **Created** a Ruby gem that standardized access to Rails ActiveRecord collections.
             Its [DSL](https://github.com/stalniy/grid) let developers paginate, search, sort, and filter records, select fields, and execute commands.
             The gem supported all these operations across multiple formats, including CSV and JSON.
-          keywords: [platform-engineering]
-        - summary: |-
-            **Submitted 11 pull requests** to [Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/pulls?q=is%3Apr+author%3Astalniy) and [jquery.rest](https://github.com/jpillora/jquery.rest/pulls?q=is%3Apr+author%3Astalniy) from September through November 2013, including validation throttling and automatic cache clearing.
-          keywords: [platform-engineering]
-        - summary: |-
-            **Helped shape a simpler [Knockout.js component API](https://github.com/knockout/knockout/issues/1290#issuecomment-33641080)** in January 2014.
-            Worked with core contributors to [separate view model constructors from factories](https://github.com/knockout/knockout/issues/1290#issuecomment-33644097) so constructors could take just the component parameters.
           keywords: [platform-engineering]
     skills: [JavaScript, Knockout.js, Rails (RoR), MySQL, REST, Jasmine]
     keywords: [product-engineering]
