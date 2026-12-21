@@ -30,6 +30,8 @@ basics:
     I've been **contributing to open source** since 2011. In 2017, I created [CASL](https://casl.js.org), a widely adopted TypeScript authorization library with over **11 million monthly downloads**.
     I've authored **100+ technical blog posts** and have experience independently acquiring clients, providing technical consulting, and delivering software solutions.
 
+    I'm looking for a challenging project where I can put my experience to good use, contribute to meaningful decisions, and work with people who value feedback, continuous improvement, and transparency.
+
 work:
   - name: Overclock Labs
     position: Staff full-stack developer
@@ -113,7 +115,7 @@ work:
             **Standardized Kubernetes deployments across Akash Console services** by moving shared configuration into a reusable [Helm library chart](https://github.com/akash-network/helm-charts/pulls?q=is%3Apr+state%3Aclosed+author%3Astalniy) and adding a pre-install hook to run database migrations.
             Used production metrics to tune resource allocations and OpenTelemetry configuration.
           keywords: [platform-engineering]
-    skills: [ts-js, React.js, Next.js, REST, gRPC, Protobuf, PostgreSQL, pg-boss, Docker, Kubernetes, GCP, OTEL, GitHub Actions, Grafana, Prometheus, Jest, Vitest, Helm, Playwright]
+    skills: [ts-js, React.js, Next.js, REST, gRPC, Protobuf, PostgreSQL, pg-boss, Docker, Kubernetes, GCP, OTEL, GitHub Actions, Grafana, Prometheus, Jest, Vitest, Helm, Playwright, Figma]
 
   - name: Printify Inc.
     location: Remote
@@ -155,7 +157,7 @@ work:
         - summary: |-
             **Led 3 internal remote meetups** on building TypeScript backends and estimating engineering work, using examples from my own projects when Printify decided to write several services in Node.js.
           keywords: [leadership]
-    skills: [ts-js, Angular, REST, Cypress, Jest]
+    skills: [ts-js, Angular, REST, Cypress, Jest, Figma]
 
   - name: First Asset HR
     location: Remote
@@ -210,12 +212,12 @@ work:
         - summary: |-
             **Established development process: planning, review, testing for each sprint.**
             Led daily standups, introduced sprint planning and retrospectives, configured Jira automation,
-             expanded code review from the team lead alone to developers reviewing each other's changes, and established a testing strategy.
+            expanded code review from the team lead alone to developers reviewing each other's changes, and established a testing strategy.
           keywords: [leadership]
         - summary: |-
             **Enabled relationship analysis for a customer using the system as a CRM** by implementing analytics in C# that counted relationships between objects matching specified conditions.
           keywords: [product-engineering]
-    skills: [ts-js, C#, Vue.js, GraphQL, PostgreSQL, ElasticSearch, RabbitMQ, GitLab CI, Ansible, Jest, TestCafe]
+    skills: [ts-js, C#, Vue.js, GraphQL, PostgreSQL, ElasticSearch, RabbitMQ, GitLab CI, Ansible, Jest, TestCafe, Figma]
     keywords: [distributed-systems]
 
   - name: Namecheap Inc
@@ -272,7 +274,7 @@ work:
             **Enabled the team to deliver updates to the hybrid app's web code and assets without waiting for a new app store review** by integrating Microsoft CodePush.
             For releases that required store review, implemented the build and submission workflows for both Android and iOS using fastlane.
           keywords: [platform-engineering]
-    skills: [ts-js, Angular, Ionic, REST, MongoDB, fastlane, Apple Store, Google Play, Auth0, Jenkins, GitLab CI, Protractor.js, Mocha]
+    skills: [ts-js, Angular, Ionic, REST, MongoDB, fastlane, Apple Store, Google Play, Auth0, Jenkins, GitLab CI, Protractor.js, Mocha, Figma]
     keywords: [leadership, people-management]
 
   - name: Global Logic (outsource)
@@ -308,6 +310,13 @@ work:
             **Trained the customer's QA team in Israel on end-to-end testing** at the customer's request.
             Delivered a multi-day, on-site workshop on the approach I had developed for the project.
           keywords: [leadership]
+        - summary: |-
+            **Wrote a REST API specification to standardize data access** across endpoints.
+            Defined how clients paginate results, select which fields to fetch, sort records, and expand related records.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Sped up onboarding of new hires** by documenting project processes, from daily and coding standards to retrospective and testing strategies.
+          keywords: [leadership]
     skills: [ts-js, Angular, Redis, REST, Protractor.js, Mocha]
     keywords: [people-management]
 
@@ -321,6 +330,7 @@ work:
     summary: |
       Owned frontend architecture and development for a white-label cloud telephony platform with separate applications for company administrators, providers, and users.
       **Worked directly with the customer** to clarify requirements, documented frontend design decisions, and mentored two frontend developers.
+      Implementation of cross-browser pixel-perfect HTML markup from Photoshop files.
     custom:
       highlights:
         - summary: |-
@@ -336,6 +346,10 @@ work:
             **Enabled the team to reuse UI components and validation across the platform's role-specific applications** by designing a shared frontend library that each application extended.
             Used Knockout.js to bind views and components, and RequireJS to load modules on demand.
           keywords: [platform-engineering]
+        - summary: |-
+            **Wrote a REST API specification to standardize data access** across endpoints.
+            Defined how clients paginate results, select which fields to fetch, sort records, and expand related records.
+          keywords: [platform-engineering]
     skills: [JavaScript, Knockout.js, REST, Jasmine, Gitlab CI]
     keywords: [leadership]
 
@@ -348,6 +362,24 @@ work:
     summary: |-
       Built features for both the admin panel and the user-facing frontend of an ad management system.
       Worked primarily on the admin panel, implementing Knockout.js views and the Ruby on Rails backend code that served them.
+      Clarified requirements directly with the customer.
+    custom:
+      highlights:
+        - summary: |-
+            **Designed the frontend architecture for asynchronous UI rendering and updates** using Knockout.js.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Created** a Ruby gem that standardized access to Rails ActiveRecord collections.
+            Its [DSL](https://github.com/stalniy/grid) let developers paginate, search, sort, and filter records, select fields, and execute commands.
+            The gem supported all these operations across multiple formats, including CSV and JSON.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Submitted 11 pull requests** to [Knockout Validation](https://github.com/Knockout-Contrib/Knockout-Validation/pulls?q=is%3Apr+author%3Astalniy) and [jquery.rest](https://github.com/jpillora/jquery.rest/pulls?q=is%3Apr+author%3Astalniy) from September through November 2013, including validation throttling and automatic cache clearing.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Helped shape a simpler [Knockout.js component API](https://github.com/knockout/knockout/issues/1290#issuecomment-33641080)** in January 2014.
+            Worked with core contributors to [separate view model constructors from factories](https://github.com/knockout/knockout/issues/1290#issuecomment-33644097) so constructors could take just the component parameters.
+          keywords: [platform-engineering]
     skills: [JavaScript, Knockout.js, Rails (RoR), MySQL, REST, Jasmine]
     keywords: [product-engineering]
 
@@ -358,13 +390,27 @@ work:
     endDate: "2012-05"
     description: Magento eCommerce platform.
     summary: |-
-      Developed and maintained features for the Magento e-commerce platform in PHP.
-      Fixed bugs and implemented requested improvements, including changes to the product import/export workflow.
+      Built and maintained Magento features in PHP and JavaScript, with a focus on product imports and exports.
+      Estimated development tasks and contributed to architecture discussions.
     custom:
       highlights:
         - summary: |-
-            **Made it easier for merchants to import product catalogs from CSV files** by implementing a simpler version of Import/Export functionality.
+            **Led development of Scheduled Import/Export and delivered it on time**, enabling merchants to automate recurring imports and exports.
+          keywords: [product-engineering, leadership]
+        - summary: |-
+            **Simplified CSV catalog imports for merchants** by customizing standard Magento's Import/Export workflow.
+          keywords: [product-engineering]
+        - summary: |-
+            Contributed to the development of Magento's **Minimum Advertised Price** and **Print Shipping Labels** features.
+          keywords: [product-engineering]
+        - summary: |-
+            **Built an image adapter for Magento 2** that used ImageMagick to process images.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Upgraded Prototype.js** and fixed JavaScript bugs across Magento platform.
+          keywords: [platform-engineering, troubleshooting]
     skills: [PHP, MySQL, JavaScript]
+    keywords: [product-engineering]
 
   - name: SiOPT
     location: Kyiv, Ukraine
@@ -372,7 +418,10 @@ work:
     startDate: "2008-09"
     endDate: "2010-09"
     summary: |-
-      Website and platform development. Built a high-traffic web application from scratch using Symfony, MySQL, and Redis.
+      Built websites from scratch using HTML, CSS, JavaScript, and PHP.
+      Developed administrative tools in Perl, Bash, and Ruby.
+      Optimized MySQL queries for a high-traffic application.
+      Implementation of cross-browser pixel-perfect HTML markup from Photoshop files.
     skills: [PHP, MySQL, JavaScript, Symfony 1.4]
 
 education:
