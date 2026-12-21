@@ -271,6 +271,10 @@ work:
             I chose that approach after the team prototyped alternatives against its web, iOS, and Android requirements.
           keywords: [platform-engineering]
         - summary: |-
+            **Extended [ngx-cordova-oauth](https://github.com/nraboy/ngx-cordova-oauth/pulls?q=is%3Apr+state%3Aclosed+author%3Astalniy) to support web apps** by separating platform-specific login flows from OAuth providers.
+            Web and Cordova apps could then share the same providers, including the LinkedIn integration I added.
+          keywords: [platform-engineering, security]
+        - summary: |-
             **Enabled the team to deliver updates to the hybrid app's web code and assets without waiting for a new app store review** by integrating Microsoft CodePush.
             For releases that required store review, implemented the build and submission workflows for both Android and iOS using fastlane.
           keywords: [platform-engineering]
