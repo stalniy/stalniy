@@ -75,17 +75,18 @@ work:
           keywords: [distributed-systems, product-engineering]
         - summary: |-
             **Owned discovery, designed the architecture, and implemented a unified TypeScript SDK** for Akash Console and the Akash open-source community.
-            Consolidated two overlapping libraries into one SDK with browser and Node.js support, TypeScript types, and lazy loading. Coordinated with 3 open-source projects and designed support for gRPC and gRPC Gateway.
-          keywords: [platform-engineering, leadership]
+            Consolidated two overlapping libraries into one [SDK](https://github.com/akash-network/akashjs/issues/118) with browser and Node.js support, TypeScript types, and lazy loading.
+            Coordinated with 3 open-source projects, updated the actual task specification based on that, and designed SDK support with gRPC and gRPC Gateway transports.
+          keywords: [platform-engineering, leadership, product-engineering]
         - summary: |-
             **Designed and shipped encrypted storage for Akash Console deployment secrets**, moving them out of plaintext browser localStorage while preserving public API compatibility.
             Used per-user data encryption keys wrapped by Cloud KMS to limit the impact of a compromised key and allow KMS key rotation without re-encrypting deployment secrets.
             Bound each ciphertext to its owner and record.
-          keywords: [security, agentic-engineering]
+          keywords: [security, agentic-engineering, product-engineering]
         - summary: |-
             **Designed and shipped a backend service that discovered and monitored 2,000+ Akash providers**, keeping their available resources, attributes, and availability up to date in PostgreSQL, in real time.
             Ported the provider's Golang matching logic to TypeScript so Akash Console could identify potential bidders in about 100 ms, before users submitted an on-chain deployment that could take up to 5 seconds.
-          keywords: [distributed-systems, agentic-engineering]
+          keywords: [distributed-systems, agentic-engineering, product-engineering]
         - summary: |-
             **Implemented security protection** against supply-chain attacks, code vulnerabilities, and exposed secrets as AI use in development grew by integrating Snyk, Socket, CodeQL, and Secretlint into CI.
           keywords: [security, platform-engineering]
@@ -96,6 +97,10 @@ work:
             **Increased weekly deployments from 16 to 40** and reduced CI wait time by an estimated 2.6 hours per week by replacing Webpack with tsup, Jest with Vitest, and adding GitHub merge queue support.
             Implemented the migration on the first application manually, then used AI assistance to apply it across additional applications.
           keywords: [platform-engineering, agentic-engineering]
+        - summary: |-
+            **Enabled JWT authentication for deployment requests to the Akash provider API.**
+            Diagnosed and fixed a compatibility issue between Keplr's `signArbitrary` method and the Cosmos SDK for Go that prevented users from generating JWTs.
+          keywords: [security, troubleshooting, product-engineering]
         - summary: |-
             **Protected deployment secrets from provider impersonation** by implementing mTLS certificate validation in Akash Console's provider proxy.
             Wrote network-level tests before refactoring the single-file Express service. The proxy verified provider identity against the blockchain and rejected requests when a provider's certificate was missing or invalid.
