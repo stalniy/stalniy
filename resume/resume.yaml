@@ -53,6 +53,16 @@ work:
             coordinating the blockchain change with the VP of Engineering, and implementing and deploying unordered transactions in Akash Console.
           keywords: [distributed-systems, leadership, troubleshooting]
         - summary: |-
+            **Built a multi-agent pipeline for implementation and independent code review.**
+            First ran it in a dev container using a [prompt](https://gist.github.com/stalniy/0b9f82f67c2ff8aa8071f5befc508b37) that coordinated agents and required deterministic checks on each commit's diff.
+            Then automated the workflow with a deterministic orchestrator that ran agents and their commands in Docker using sandcastle with multi-model cross-provider fallback.
+            The host handled steps requiring user credentials, including fetching the task, running a CodeRabbit review, and opening a pull request after the workflow finished.
+          keywords: [agentic-engineering, platform-engineering]
+        - summary: |-
+            **Standardized PR feedback across the Akash Console team** by configuring CodeRabbit to skip style nitpicks and focus on [risks specific to each service](https://github.com/akash-network/console/commit/5271ef86e94c423563cd98c2fdbb6de1a20fb0bc).
+            Review instructions covered backend race conditions, duplicate blockchain event processing, [inconsistent dual writes](https://github.com/akash-network/console/commit/a2bdb02137689c86e9b8a34aef75a20fd616f2f9), and sensitive data leaks in frontend bundles.
+          keywords: [agentic-engineering, platform-engineering, security]
+        - summary: |-
             **Prevented stale deployment records after failed blockchain transactions** by critically evaluating an AI-proposed cleanup design.
             Claude recommended a periodic cleanup job, but prototyping exposed repeated scans of a growing table because deployment settings did not record whether creation succeeded on-chain.
             I chose a transactional outbox against Claude's recommendation, so each new record and its pg-boss cleanup job committed together.
