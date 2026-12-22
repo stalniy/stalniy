@@ -19,7 +19,7 @@ basics:
     countryCode: PL
     city: Kraków
   summary: |-
-    I'm a staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people while remaining hands-on.
+    I'm a hands-on staff-level software engineer with **18+ years** of experience, including 5 years of building and managing engineering teams of 3-7 people.
 
     I specialize in **product and platform engineering**.
     My experience spans SaaS, cloud infrastructure, distributed systems, developer tooling, and application security.
@@ -92,9 +92,11 @@ work:
             Bound each ciphertext to its owner and record.
           keywords: [security, agentic-engineering, product-engineering]
         - summary: |-
-            **Designed and shipped a backend service that discovered and monitored 2,000+ Akash providers**, keeping their available resources, attributes, and availability up to date in PostgreSQL, in real time.
-            Ported the provider's Golang matching logic to TypeScript so Akash Console could identify potential bidders in about 100 ms, before users submitted an on-chain deployment that could take up to 5 seconds.
-          keywords: [distributed-systems, agentic-engineering, product-engineering]
+            **Designed and shipped a backend service that discovered and monitored 2,000+ Akash providers in real time.**
+            Designed a denormalized PostgreSQL schema with precomputed resource columns, replacing multiple queries and joins with a single candidate-selection query.
+            Tuned indexing and fillfactor to favor HOT updates under frequent inventory changes.
+            Ported provider matching logic from Go to TypeScript, enabling Akash Console to identify potential bidders in about 100 ms before users submitted an on-chain deployment that could take up to 5 seconds.
+          keywords: [distributed-systems, agentic-engineering, product-engineering, platform-engineering]
         - summary: |-
             **Implemented security protection** against supply-chain attacks, code vulnerabilities, and exposed secrets as AI use in development grew by integrating Snyk, Socket, CodeQL, and Secretlint into CI.
           keywords: [security, platform-engineering]
@@ -193,18 +195,21 @@ work:
     startDate: "2020-10"
     endDate: "2021-09"
     description: |-
-      Internal management system for human resource managers.
+      Internal software for HR teams.
     summary: |-
-      Designed and built shared backend libraries for an internal HR management system on a three-developer team.
-      **Worked directly with the company owner** to clarify requirements and documented architectural decisions for approval.
-      Refined the PostgreSQL library's query interface with feedback from the developers who used it to compose dynamic SQL with a tagged template function.
-      Documented the libraries, reviewed code, and integrated my results across all applications.
+      Designed and built **shared TypeScript libraries for data access and authorization** on a team of three developers.
+      Worked directly with the company owner to clarify requirements and documented architectural decisions for approval.
+      Refined the PostgreSQL query API with feedback from teammates, documented the libraries, and integrated them across applications.
     custom:
       highlights:
         - summary: |-
-            **Provided the backend team a single, type-safe way to access PostgreSQL** by designing and building its data access library.
-            The same interface covered ordinary and dynamic columns, stored as JSONB object fields, so adding a field required no database migration.
+            **Built a type-safe PostgreSQL library** that let developers query regular columns and custom fields stored in JSONB through the same API.
+            Developers could add custom fields without database migrations and compose dynamic SQL with a tagged template function.
           keywords: [platform-engineering]
+        - summary: |-
+            **Built an authorization engine** that compiled and cached access checks by action and resource type.
+            Added tracing so developers could debug denied requests by seeing which conditions failed and comparing expected and actual values.
+          keywords: [platform-engineering, security, troubleshooting]
         - summary: |-
             **Provided cache invalidation across horizontally scaled backend instances**, so an update on one instance told the others to discard stale local data.
             Implemented this with PostgreSQL LISTEN/NOTIFY, reusing the existing database and avoiding the need for a managed Redis cluster.
@@ -214,6 +219,10 @@ work:
           keywords: [platform-engineering]
         - summary: |-
             **Standardized release, linting, and formatting configuration across all applications** by building a shared CLI for semantic-release, ESLint, and Prettier and integrating it into every app.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Prototyped tenant-specific extensions to the data model and GraphQL schema.**
+            Identified and documented how Nexus-generated TypeScript types allowed shared resolvers to depend on fields available to only one tenant.
           keywords: [platform-engineering]
     skills: [ts-js, GraphQL, PostgreSQL, GitHub Actions]
 
