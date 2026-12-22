@@ -41,9 +41,9 @@ work:
     description: |-
       [Akash Console](https://github.com/akash-network/console) is the open-source SaaS platform developers use to deploy and manage workloads on a decentralised cloud compute marketplace.
     summary: |
-      Shared ownership of Akash Console services in a three-developer team, taking features from discovery and technical design through implementation, testing, production rollout, monitoring, and on-call support.
+      I worked in a three-developer team with shared ownership of all Akash Console services, from roadmap planning, discovery and technical design to implementation, testing, production rollout, monitoring, and on-call support and **direct communication with clients and stakeholders**.
+      Built user-facing features in React and Next.js, backend APIs and microservices in Node.js, and shared TypeScript libraries used across the platform.
       Served as primary owner of provider-inventory, provider-proxy services and the TypeScript blockchain SDK.
-      **Worked directly with customers and stakeholders**, took features from discovery through production rollout using feature flags and monitoring, maintained Kubernetes infrastructure, and participated in on-call support.
       Used **AI spec-driven development** to implement Akash Console features from writing and grilling specifications to implementation and testing.
       Co-authored Akash Enhancement Proposals (AEPs) for the [Chain SDK](https://akash.network/roadmap/aep-56/), [Console Bid Screening](https://akash.network/roadmap/aep-67/), and [Console: Data Persistence and Secrets](https://akash.network/roadmap/aep-92/).
     custom:
@@ -52,6 +52,14 @@ work:
             **Reduced production error alerts by 75%** by identifying a transaction issue that could leave customers charged without receiving service,
             coordinating the blockchain change with the VP of Engineering, and implementing and deploying unordered transactions in Akash Console.
           keywords: [distributed-systems, leadership, troubleshooting]
+        - summary: |-
+            **Eliminated dumb data-fetching hooks in Akash Console** by designing and implementing a [TypeScript library](https://github.com/akash-network/console/pull/2440) that automatically exposes asynchronous SDK methods as fully typed TanStack React Query hooks.
+            Supported nested SDKs, inferred parameter and return types, and standardized query keys without requiring a code generation step.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Modernized state management in Akash Console's React application** by replacing multiple React Context providers with Jotai, React Query, and dedicated hooks.
+            Migrated blockchain connectivity, certificate management, pricing, background tasks, and deployment templates to the new architecture.
+          keywords: [platform-engineering]
         - summary: |-
             **Built a multi-agent pipeline for implementation and independent code review.**
             First ran it in a dev container using a [prompt](https://gist.github.com/stalniy/0b9f82f67c2ff8aa8071f5befc508b37) that coordinated agents and required deterministic checks on each commit's diff.
@@ -98,9 +106,14 @@ work:
             Implemented the migration on the first application manually, then used AI assistance to apply it across additional applications.
           keywords: [platform-engineering, agentic-engineering]
         - summary: |-
-            **Enabled JWT authentication for deployment requests to the Akash provider API.**
-            Diagnosed and fixed a compatibility issue between Keplr's `signArbitrary` method and the Cosmos SDK for Go that prevented users from generating JWTs.
-          keywords: [security, troubleshooting, product-engineering]
+            **Strengthened automated testing for the React application** by enabling end-to-end tests on pull requests, introducing Stryker mutation testing for changed lines, and integrating unit test coverage reporting with Codecov.
+            Improved Playwright test stability and execution speed.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Enabled users to manage running workloads during blockchain outages** by implementing JWT authentication across the React frontend, console API, and provider proxy.
+            Introduced a shared React hook that automatically switched between mTLS certificates and JWTs based on blockchain availability, supporting both HTTP and WebSocket communication.
+            Diagnosed and fixed a compatibility issue between Keplr's `signArbitrary` method and the Cosmos SDK for Go that prevented JWT generation.
+          keywords: [product-engineering, distributed-systems, security, troubleshooting]
         - summary: |-
             **Protected deployment secrets from provider impersonation** by implementing mTLS certificate validation in Akash Console's provider proxy.
             Wrote network-level tests before refactoring the single-file Express service. The proxy verified provider identity against the blockchain and rejected requests when a provider's certificate was missing or invalid.
@@ -197,7 +210,7 @@ work:
             Implemented this with PostgreSQL LISTEN/NOTIFY, reusing the existing database and avoiding the need for a managed Redis cluster.
           keywords: [platform-engineering, distributed-systems]
         - summary: |-
-            **Enabled the React app to request GraphQL operations by ID** by building tooling that extracted queries at build time, assigned each one an identifier, and replaced raw queries in client requests with those IDs.
+            **Enabled the React app to request GraphQL operations by ID** by building a tool that assigned operation IDs at build time and embedded them in the React bundle alongside the original queries.
           keywords: [platform-engineering]
         - summary: |-
             **Standardized release, linting, and formatting configuration across all applications** by building a shared CLI for semantic-release, ESLint, and Prettier and integrating it into every app.
@@ -210,16 +223,32 @@ work:
     startDate: "2018-09"
     endDate: "2020-01"
     description: |-
-      CRM-like information analytical data driven system that allows to aggregate and analyze structured, semi-structured and unstructured data.
+      A CRM-like platform for analyzing relationships across structured, semi-structured and unstructured data.
     summary: |
       Led a seven-person team spanning frontend, backend, QA, and DevOps. Managed hiring, one-on-ones, and performance reviews, led sprint activities, and prioritized technical debt.
       **Reported directly to the CTO**, a project stakeholder, and incorporated his feedback into the frontend and backend architecture for a graph-based analysis system.
-      Documented design decisions and built the working Node.js application that served as the reference for the C# backend later.
+      Documented design decisions and built the Node.js application that later served as the reference for the C# backend.
     custom:
       highlights:
         - summary: |-
-            **Enabled analysts to define object types, model relationships and inheritance, and visually investigate connections between records**.
-            Designed and documented the frontend and backend architecture with input from the CTO, and built a working Node.js application that served as the reference implementation for later migration to C#.
+            **Built a metadata-driven GraphQL platform** that let developers add entities, attributes and relationships without hand-writing GraphQL types, queries, mutations or resolvers.
+            Designed a domain-specific language and a GraphQL.js schema generator that produced a strongly typed API from a single configuration covering 45 entity types, 41 reusable attributes and 22 relationship types.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Designed reusable GraphQL resolver pipelines** for validation, authorization, persistence and error handling.
+            Used DataLoader to batch database reads and mitigate N+1 queries when resolving relationships.
+          keywords: [platform-engineering, troubleshooting]
+        - summary: |-
+            **Combined generated GraphQL schemas with code-first Nexus schemas in a single Apollo Server API.**
+            Used interfaces and unions to model polymorphic relationships and supported traversal in both directions.
+            Generated CRUD operations with filtering, pagination and typed inputs for nested mutations that could create, update and delete related entities in one operation.
+          keywords: [platform-engineering]
+        - summary: |-
+            **Enabled search across entity types** with Elasticsearch and event-driven indexing via RabbitMQ.
+            Built migration tools to transform legacy relational data and validate it against the new domain model.
+          keywords: [distributed-systems, product-engineering]
+        - summary: |-
+            **Enabled analysts to define object types, model relationships and inheritance, and visually investigate connections between records.**
           keywords: [product-engineering, leadership]
         - summary: |-
             **Discussed and agreed with each team member an individual development plan** through one-on-one meetings, assessing their performance, and agreeing together on what they would work on next.
@@ -232,7 +261,7 @@ work:
         - summary: |-
             **Enabled relationship analysis for a customer using the system as a CRM** by implementing analytics in C# that counted relationships between objects matching specified conditions.
           keywords: [product-engineering]
-    skills: [ts-js, C#, Vue.js, GraphQL, PostgreSQL, ElasticSearch, RabbitMQ, GitLab CI, Ansible, Jest, TestCafe, Figma]
+    skills: [ts-js, Node.js, C#, Vue.js, GraphQL, Apollo Server/Client, GraphQL Nexus, PostgreSQL, Elasticsearch, RabbitMQ, GitLab CI, Ansible, Jest, TestCafe, Figma]
     keywords: [distributed-systems]
 
   - name: Namecheap Inc
@@ -671,7 +700,10 @@ skills:
   - name: build tooling
     custom:
       group: Developer productivity
-  - name: release automation
+  - name: package management (npm, pnpm)
+    custom:
+      group: Developer productivity
+  - name: semantic releases
     custom:
       group: Developer productivity
 
@@ -700,6 +732,10 @@ projects:
             **Created and maintained** [UCAST](https://github.com/stalniy/ucast), a shared representation for evaluating authorization rules and translating conditions into SQL queries.
             Its format was adopted by [Open Policy Agent](https://www.openpolicyagent.org/docs/filtering/ucast-syntax) and [Cerbos](https://www.cerbos.dev/ecosystem/ucast) for data filtering.
           keywords: [platform-engineering, security]
+        - summary: |-
+            **Managed npm package releases for CASL and UCAST.** Separated CASL's build and publish steps in GitHub Actions using pnpm
+            and [fixed a peer dependency mismatch](https://github.com/stalniy/casl/pull/925) between `@casl/mongoose` and `@casl/ability`.
+          keywords: [platform-engineering, troubleshooting]
         - summary: |-
             **I wrote the original** [CASL documentation](https://casl.js.org/v7/en/guide/intro/) myself, before generative AI tools became widely available.
             To help developers apply the same authorization rules across the stack, I wrote guides and code examples covering the frontend, backend, and database.
