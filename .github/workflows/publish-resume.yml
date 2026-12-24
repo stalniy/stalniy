@@ -43,6 +43,7 @@ jobs:
           cp resume.html site/v26181.html # Netflix
           cp resume.html site/v26182.html # CAN
           cp resume.html site/v26221.html # XBOW
+          cp resume.html site/v26241.html # Viktoriia
           cp resume.md site/resume.md
           cp 404.html site/404.html
           cp robots.txt site/robots.txt
