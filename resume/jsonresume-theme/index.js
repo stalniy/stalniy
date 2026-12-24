@@ -233,7 +233,7 @@ const pdfScript = `<script>
     if (window.html2pdf) return;
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = './assets/html2pdf.bundle.min.js';
+      script.src = '/assets/html2pdf.bundle.min.js';
       script.onload = resolve;
       script.onerror = () => {
         script.remove();

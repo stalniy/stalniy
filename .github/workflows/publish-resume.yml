@@ -46,6 +46,7 @@ jobs:
           cp resume.html site/v26241.html # Viktoriia
           cp resume.md site/resume.md
           cp 404.html site/404.html
+          cp _redirects site/_redirects
           cp robots.txt site/robots.txt
           cp sitemap.xml site/sitemap.xml
           cp assets/favicon.svg site/favicon.svg
